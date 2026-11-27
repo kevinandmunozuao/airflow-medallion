@@ -1,0 +1,25 @@
+Dos fallos provocados sobre el DAG medallon_etl_students (horas en UTC). Después de cada uno se
+restauraron los archivos de Bronze y se ejecutó otra corrida completa que terminó en éxito.
+
+Escenario 1: promedios ilegibles
+  Cambio: 175 de los 250 promedios de students_historical_gp.csv reemplazados por "N/D".
+  Corrida de las 03:36:00, fallida en 10,6 s.
+    validar_bronze         success
+    transformar_a_silver   success
+    integrar_a_gold        success
+    verificar_calidad      failed
+    cargar_datawarehouse   upstream_failed
+  Error de la tarea: CalidadError - Reglas criticas incumplidas: promedio con datos suficientes
+  (74.0% de nulos (limite 25%))
+  El warehouse conservó los 250 estudiantes de la carga anterior.
+  La tarea verificar_calidad no se reintenta (retries=0): un dato degradado volvería a fallar igual.
+
+Escenario 2: archivo de Bronze ausente
+  Cambio: students_basic.csv renombrado.
+  Corrida de las 03:38:58, fallida en 36,5 s.
+    validar_bronze         failed (dos intentos: 03:39:00 y 03:39:31, con 30 s de espera entre ambos)
+    transformar_a_silver   upstream_failed
+    integrar_a_gold        upstream_failed
+    verificar_calidad      upstream_failed
+    cargar_datawarehouse   upstream_failed
+  Error en los dos intentos: FileNotFoundError - No existe /opt/airflow/medallon/data/bronze/students_basic.csv

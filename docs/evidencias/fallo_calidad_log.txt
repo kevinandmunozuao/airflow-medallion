@@ -1,0 +1,2 @@
+2026-11-27 03:36:10 ERROR Task failed with exception
+   excepcion: CalidadError - Reglas criticas incumplidas: promedio con datos suficientes (74.0% de nulos (limite 25%))

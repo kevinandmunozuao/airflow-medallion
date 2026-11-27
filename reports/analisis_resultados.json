@@ -61,79 +61,93 @@
         "program": "Administración de Empresas",
         "con_999": 77.0,
         "sin_999": 77.0,
-        "estudiantes": 33
+        "estudiantes": 33,
+        "con_creditos": 30
       },
       {
         "program": "Arquitectura",
         "con_999": 62.1,
         "sin_999": 62.1,
-        "estudiantes": 19
+        "estudiantes": 19,
+        "con_creditos": 16
       },
       {
         "program": "Biología",
         "con_999": 74.1,
         "sin_999": 74.1,
-        "estudiantes": 24
+        "estudiantes": 24,
+        "con_creditos": 21
       },
       {
         "program": "Contaduría",
         "con_999": 76.7,
         "sin_999": 76.7,
-        "estudiantes": 24
+        "estudiantes": 24,
+        "con_creditos": 22
       },
       {
         "program": "Derecho",
         "con_999": 131.8,
         "sin_999": 65.1,
-        "estudiantes": 16
+        "estudiantes": 16,
+        "con_creditos": 13
       },
       {
         "program": "Economía",
         "con_999": 90.7,
         "sin_999": 90.7,
-        "estudiantes": 27
+        "estudiantes": 27,
+        "con_creditos": 24
       },
       {
         "program": "Ingeniería Industrial",
         "con_999": 73.3,
         "sin_999": 73.3,
-        "estudiantes": 28
+        "estudiantes": 28,
+        "con_creditos": 26
       },
       {
         "program": "Ingeniería de Sistemas",
         "con_999": 62.5,
         "sin_999": 62.5,
-        "estudiantes": 22
+        "estudiantes": 22,
+        "con_creditos": 22
       },
       {
         "program": "Marketing",
         "con_999": 56.1,
         "sin_999": 56.1,
-        "estudiantes": 29
+        "estudiantes": 29,
+        "con_creditos": 26
       },
       {
         "program": "Psicología",
         "con_999": 84.5,
         "sin_999": 84.5,
-        "estudiantes": 25
+        "estudiantes": 25,
+        "con_creditos": 23
       }
     ]
   },
   "asociaciones": {
     "promedio_por_student_status_kruskal": {
       "grupos": 3,
+      "h": 2.75,
       "p": 0.253
     },
     "promedio_por_program_kruskal": {
       "grupos": 10,
+      "h": 5.05,
       "p": 0.83
     },
     "promedio_por_campus_kruskal": {
       "grupos": 3,
+      "h": 0.39,
       "p": 0.824
     },
     "promedio_por_gender_kruskal": {
       "grupos": 2,
+      "h": 0.38,
       "p": 0.535
     },
     "promedio_y_credits_completed_spearman": {
@@ -157,7 +171,20 @@
       "Campus Sur": 0.159
     }
   },
+  "duplicados_historial": {
+    "identificadores_repetidos": 15,
+    "con_promedio_o_creditos_distintos": 10
+  },
   "graduados": {
+    "sensibilidad_del_umbral": {
+      "60": 0.636,
+      "80": 0.485,
+      "100": 0.364,
+      "120": 0.242,
+      "140": 0.182
+    },
+    "activos_con_creditos_suficientes": 0.172,
+    "graduados_contra_activos_mann_whitney_p": 0.11,
     "graduados": 35,
     "graduados_con_creditos": 33,
     "con_creditos_suficientes": 8,

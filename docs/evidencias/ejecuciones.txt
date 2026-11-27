@@ -1,8 +1,12 @@
-ejecucion (UTC)                       estado    duracion
-2026-11-27 01:05:38  success   18.2 s
-2026-11-27 01:10:55  success   10.0 s
-2026-11-27 01:15:03  success   7.8 s
-2026-11-27 01:20:14  success   7.4 s
-2026-11-27 01:36:41  success   17.4 s
-2026-11-27 01:38:06  success   7.6 s
-2026-11-27 01:59:34  success   9.2 s
+ejecucion (UTC)       estado    duracion
+2026-11-27 01:05:38   success   18.2 s
+2026-11-27 01:10:55   success   10.0 s
+2026-11-27 01:15:03   success   7.8 s
+2026-11-27 01:20:14   success   7.4 s
+2026-11-27 01:36:41   success   17.4 s
+2026-11-27 01:38:06   success   7.6 s
+2026-11-27 01:59:34   success   9.2 s
+2026-11-27 03:34:56   success   12.3 s
+2026-11-27 03:36:00   failed    10.6 s
+2026-11-27 03:38:58   failed    36.5 s
+2026-11-27 03:40:12   success   7.0 s

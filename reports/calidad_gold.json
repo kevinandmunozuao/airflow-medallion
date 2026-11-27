@@ -8,6 +8,30 @@
       "critica": true
     },
     {
+      "regla": "sin perdida de estudiantes respecto a Bronze",
+      "cumple": true,
+      "detalle": "250 de 250 estudiantes (0.0% de perdida, limite 5%)",
+      "critica": true
+    },
+    {
+      "regla": "sin caida brusca frente a la carga anterior",
+      "cumple": true,
+      "detalle": "250 estudiantes contra 250 en la carga anterior (limite de caida 30%)",
+      "critica": true
+    },
+    {
+      "regla": "promedio con datos suficientes",
+      "cumple": true,
+      "detalle": "10.0% de nulos (limite 25%)",
+      "critica": true
+    },
+    {
+      "regla": "creditos con datos suficientes",
+      "cumple": true,
+      "detalle": "9.6% de nulos (limite 25%)",
+      "critica": true
+    },
+    {
       "regla": "student_id unico",
       "cumple": true,
       "detalle": "0 repetidos",
