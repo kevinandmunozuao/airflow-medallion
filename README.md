@@ -1,88 +1,67 @@
 # Pipeline Medallion orquestado con Apache Airflow
 
-Laboratorio de DataOps del curso Gestión de Proyectos en IA y Ciencia de Datos (Maestría en Inteligencia Artificial y Ciencia de Datos, Universidad Autónoma de Occidente). Orquestamos con Apache Airflow 3.3.2 un pipeline de arquitectura Medallion (Bronze, Silver y Gold) que limpia dos archivos de estudiantes con defectos de calidad, valida el resultado y lo carga en un Data Warehouse.
+Laboratorio de DataOps del curso Gestión de Proyectos en IA y Ciencia de Datos (Maestría en Inteligencia Artificial y Ciencia de Datos, Universidad Autónoma de Occidente).
 
 Autores: Kevin Andrés Muñoz, Javier Eduardo Terán, Miguel Ángel Lozano y Howard Osorio.
 
-## Qué hace
+## De qué se trata
+
+Partimos del tutorial del curso, que pasa un proceso ETL de un script Python a un flujo en Airflow 3.3.2 con Docker, y lo aplicamos a los dos archivos de estudiantes que trae el laboratorio: `students_basic.csv` (264 filas) y `students_historical_gp.csv` (250). Son datos sintéticos y están sucios a propósito: identificadores repetidos, cinco formatos de fecha, programas escritos de veintiún maneras, promedios con coma decimal, créditos como "59 créditos" y valores como 999 que representan dato faltante. El pipeline los limpia en tres capas (Bronze, Silver y Gold), revisa la calidad del resultado antes de cargarlo y lo deja en un Data Warehouse de SQLite con 250 estudiantes únicos.
 
 ```
 Bronze (CSV originales)
    |  validar_bronze          existencia y contenido de los archivos
    v
-Silver (datos limpios y tipados)
-   |  transformar_a_silver    fechas, categorías, rangos, duplicados, perfilado
+Silver (datos limpios, con el tipo de dato correcto)
+   |  transformar_a_silver    fechas, categorías, rangos, duplicados
    v
 Gold (tabla integrada e indicadores)
    |  integrar_a_gold         unión por student_id, edad, banda de promedio, resúmenes
    v
-Compuerta de calidad
-   |  verificar_calidad       diez reglas; las siete críticas detienen la carga
+   |  verificar_calidad       catorce reglas; las once críticas detienen la carga
    v
 Data Warehouse (SQLite)
-      cargar_datawarehouse    carga atómica, idempotente, con registro de cada ejecución
+      cargar_datawarehouse    se carga completo o no se carga, y repetir no duplica
 ```
 
-Los datos de entrada son dos archivos sintéticos de estudiantes: `students_basic.csv` (264 filas) y `students_historical_gp.csv` (250 filas). Contienen identificadores duplicados, cinco formatos de fecha, categorías escritas de varias maneras, promedios con coma decimal, valores fuera de rango, valores centinela y números mezclados con texto. El resultado es una tabla de 250 estudiantes únicos, 235 de ellos con historial académico.
+La lógica vive en `src/` y el DAG solo la coordina, así que las pruebas corren sin levantar Airflow. Lo que más nos interesó del laboratorio fue ver qué hace Airflow cuando algo sale mal. Por eso provocamos dos fallos y guardamos la evidencia: con 175 de 250 promedios ilegibles, el control de calidad frena la carga y `cargar_datawarehouse` queda en `upstream_failed`; con un archivo de Bronze ausente, `validar_bronze` se reintenta una vez a los 30 segundos y falla (ver `docs/evidencias/fallos_provocados.txt`).
 
-Cifras de la ejecución completa (detalle en [docs/analisis_resultados.md](docs/analisis_resultados.md)):
+Antes y después de limpiar:
 
-| Medida | Bronze | Silver / Gold |
+| | Bronze | Silver y Gold |
 |---|---|---|
 | Filas de datos básicos | 264 | 250 (14 identificadores repetidos) |
 | Filas de historial | 250 | 235 (15 identificadores repetidos) |
-| Variantes de programa académico | 21 | 10 |
-| Variantes de campus | 9 | 3 |
-| Variantes de estado | 7 | 3 |
-| Fechas de nacimiento (5 formatos de texto) | 260 con valor | 259 interpretadas y 1 imposible (31/02/2002) |
-| Reglas de calidad aprobadas | | 9 de 10 (la restante es informativa y reporta un hallazgo) |
-
-## Estructura del repositorio
-
-```
-airflow/                 Orquestación: DAG, imagen, docker-compose
-  dags/medallon_etl_dag.py
-  Dockerfile
-  docker-compose.yaml
-config/config.yaml       Rutas, nombres de archivo y reglas de negocio
-data/                    bronze (versionado); silver, gold y warehouse se generan
-docs/                    Arquitectura, decisiones, diccionario, calidad, resultados, operación
-reports/                 Informes JSON de cada ejecución (se versionan como evidencia)
-src/                     Lógica del pipeline, independiente de Airflow
-  extract/  transform/  quality/  load/  pipeline.py  analisis.py
-tests/                   Pruebas con pytest
-main.py                  Pipeline y análisis completos, sin Airflow
-```
+| Variantes de programa, sede y estado | 21, 9 y 7 | 10, 3 y 3 |
+| Fechas de nacimiento (cinco formatos) | 260 con valor | 259 interpretadas y una imposible, 31/02/2002 |
 
 ## Cómo ejecutarlo
 
-Requisitos: Docker Desktop (en Windows, con el motor WSL 2) con al menos 4 GB de memoria asignados, y Python 3.11 o superior para las pruebas.
+Requisitos: Docker Desktop (en Windows, con WSL 2) con al menos 4 GB de memoria, y Python 3.11 o superior para las pruebas.
 
-Ejecución sin Airflow, útil para depurar:
+Sin Airflow, para depurar:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate       # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python main.py
+python main.py                  # pipeline y análisis; deja los resultados en data/ y reports/
 python -m pytest tests -q
 ```
 
-`main.py` ejecuta el pipeline y deja los resultados en `data/silver`, `data/gold` y `data/warehouse/warehouse.db`, junto con los informes de `reports/`.
-
-Ejecución con Airflow:
+Con Airflow:
 
 ```bash
 cd airflow
 cp .env.example .env
-# Generar una clave Fernet y pegarla en FERNET_KEY dentro de .env:
+# generar una clave Fernet y pegarla en FERNET_KEY, dentro de .env:
 docker run --rm apache/airflow:3.3.2 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 docker compose build
-docker compose up airflow-init     # espera a que termine con "exited with code 0"
+docker compose up airflow-init     # termina con "exited with code 0"
 docker compose up -d
 ```
 
-La primera construcción de la imagen tarda un par de minutos. La interfaz queda en http://localhost:8080 con usuario y contraseña `airflow`, los valores por defecto del compose oficial, que deben cambiarse fuera de un entorno de laboratorio. Se activa el DAG `medallon_etl_students` y se ejecuta con el botón Trigger, o desde la terminal:
+La interfaz queda en http://localhost:8080, con usuario y contraseña `airflow` (los valores por defecto del compose oficial, solo para el laboratorio). Se activa el DAG `medallon_etl_students` y se ejecuta desde el botón Trigger, o por terminal:
 
 ```bash
 docker compose exec airflow-scheduler airflow dags unpause medallon_etl_students
@@ -90,26 +69,35 @@ docker compose exec airflow-scheduler airflow dags trigger medallon_etl_students
 docker compose exec airflow-scheduler airflow dags list-import-errors
 ```
 
-Para detener los servicios: `docker compose down`. Con la opción `-v` también se elimina la base de metadatos de Airflow.
+`docker compose down` detiene los servicios; con `-v` también borra la base de metadatos de Airflow.
 
 ## Evidencias
 
-- [Interfaz del DAG: historial por tarea y pestaña Ejecuciones](docs/evidencias/01_dag_grafo_y_ejecuciones.png)
-- [Grafo de dependencias](docs/evidencias/02_grafo_dag.png)
-- [Duración de cada ejecución](docs/evidencias/ejecuciones.txt)
-- [Registro de la tarea de calidad](docs/evidencias/log_verificar_calidad.txt)
+![DAG con el historial de ejecuciones](docs/evidencias/01_dag_grafo_y_ejecuciones.png)
 
-## Documentación
+![Fallo del control de calidad: verificar_calidad en rojo y la carga en upstream_failed](docs/evidencias/03_fallo_de_calidad.png)
 
-| Documento | Contenido |
-|---|---|
-| [docs/arquitectura.md](docs/arquitectura.md) | Capas, componentes y flujo de datos |
-| [docs/decisiones.md](docs/decisiones.md) | Registro de decisiones técnicas con su motivo |
-| [docs/diccionario_datos.md](docs/diccionario_datos.md) | Campos de cada capa y reglas aplicadas |
-| [docs/calidad_de_datos.md](docs/calidad_de_datos.md) | Defectos encontrados y reglas de la compuerta |
-| [docs/analisis_resultados.md](docs/analisis_resultados.md) | Resultados medidos y su interpretación |
-| [docs/operacion.md](docs/operacion.md) | Guía de operación y solución de problemas |
+También están el [grafo de dependencias](docs/evidencias/02_grafo_dag.png), el [fallo por archivo ausente](docs/evidencias/04_fallo_archivo_ausente.png), la [duración de cada corrida](docs/evidencias/ejecuciones.txt), el [registro de las reglas de calidad](docs/evidencias/log_verificar_calidad.txt) y el [detalle de los fallos](docs/evidencias/fallos_provocados.txt).
 
-## Licencia
+## Estructura y documentación
 
-MIT, ver [LICENSE](LICENSE). El archivo `airflow/docker-compose.yaml` parte del compose oficial de Apache Airflow, publicado con licencia Apache 2.0, y conserva su encabezado.
+```
+airflow/    DAG, imagen y docker-compose
+config/     rutas, nombres de archivo y reglas
+data/       bronze (versionado); silver, gold y warehouse se generan
+reports/    informes de la última ejecución, versionados como evidencia
+src/        lógica del pipeline, sin dependencia de Airflow
+tests/      pruebas con pytest
+docs/       arquitectura, decisiones, diccionario, calidad, resultados y operación
+```
+
+- [docs/arquitectura.md](docs/arquitectura.md): capas, tareas y warehouse.
+- [docs/decisiones.md](docs/decisiones.md): decisiones y alternativas que descartamos.
+- [docs/diccionario_datos.md](docs/diccionario_datos.md): campos de cada capa.
+- [docs/calidad_de_datos.md](docs/calidad_de_datos.md): defectos encontrados y reglas de control.
+- [docs/analisis_resultados.md](docs/analisis_resultados.md): resultados y su lectura.
+- [docs/operacion.md](docs/operacion.md): comandos y solución de problemas.
+
+La prueba del DAG (`tests/test_dag.py`) solo corre donde está instalado Airflow: en la imagen del compose y en el segundo trabajo de la integración continua. En un entorno con solo `requirements.txt` aparece como omitida.
+
+Licencia MIT, ver [LICENSE](LICENSE). El archivo `airflow/docker-compose.yaml` parte del compose oficial de Apache Airflow (licencia Apache 2.0) y conserva su encabezado.

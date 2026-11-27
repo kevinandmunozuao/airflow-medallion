@@ -67,11 +67,12 @@ Resúmenes:
 
 ## Data Warehouse
 
-Las tablas `dw_estudiantes`, `dw_resumen_programa` y `dw_resumen_campus_estado` replican los tres archivos de Gold. La tabla `dw_cargas` registra para cada carga la fecha en UTC, la tabla y el número de filas.
+Las tablas `dw_estudiantes`, `dw_resumen_programa` y `dw_resumen_campus_estado` replican los tres archivos de Gold. La tabla `dw_cargas` registra para cada carga la fecha en UTC, la tabla y el número de filas, y `dw_calidad` guarda en cada carga el resultado de cada regla de calidad (regla, si se cumplió, si era crítica y el detalle). Las dos conservan el historial de todas las cargas.
 
 ## Informes generados
 
 | Archivo | Contenido |
 |---|---|
 | `reports/perfil_bronze_vs_silver.json` | Defectos medidos en Bronze y su estado en Silver |
-| `reports/calidad_gold.json` | Resultado de cada regla de la compuerta de calidad |
+| `reports/calidad_gold.json` | Resultado de cada regla del control de calidad en la última corrida |
+| `reports/analisis_resultados.json` | Cifras del análisis de resultados: pruebas de asociación, efecto del 999, graduados y duplicados del historial |
