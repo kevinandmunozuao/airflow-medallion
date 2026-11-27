@@ -24,19 +24,19 @@ def evaluar_gold(gold: pd.DataFrame, reglas: dict) -> dict:
     prom = gold["historical_gpa"].dropna()
     regla(
         "promedio dentro de rango",
-        prom.between(reglas["promedio_min"], reglas["promedio_max"]).all(),
-        f"min={prom.min():.2f} max={prom.max():.2f}",
+        len(prom) > 0 and prom.between(reglas["promedio_min"], reglas["promedio_max"]).all(),
+        f"min={prom.min():.2f} max={prom.max():.2f}" if len(prom) else "sin datos",
     )
     anios = gold["enrollment_year"].dropna().astype(float)
     regla(
         "anio de ingreso valido",
-        anios.between(reglas["anio_ingreso_min"], reglas["anio_ingreso_max"]).all(),
-        f"min={anios.min():.0f} max={anios.max():.0f}",
+        len(anios) > 0 and anios.between(reglas["anio_ingreso_min"], reglas["anio_ingreso_max"]).all(),
+        f"min={anios.min():.0f} max={anios.max():.0f}" if len(anios) else "sin datos",
     )
     cred = gold["credits_completed"].dropna()
     regla(
         "creditos dentro de rango",
-        cred.between(reglas["creditos_min"], reglas["creditos_max"]).all(),
+        len(cred) > 0 and cred.between(reglas["creditos_min"], reglas["creditos_max"]).all(),
         f"max={cred.max():.0f} (limite {reglas['creditos_max']})" if len(cred) else "sin datos",
     )
     cpp = gold["creditos_por_periodo"].dropna()
@@ -62,8 +62,15 @@ def evaluar_gold(gold: pd.DataFrame, reglas: dict) -> dict:
             f"{reglas['creditos_graduacion_min']} creditos (minimo {reglas['graduados_coherentes_minimo']:.0%})",
             critica=False,
         )
+    else:
+        regla("graduados con avance coherente", True, "sin graduados con creditos registrados", critica=False)
     nulos = gold[["program", "campus", "student_status"]].isna().mean().max()
-    regla("nulos en categorias", nulos <= 0.05, f"maximo {nulos:.1%} por columna", critica=False)
+    regla(
+        "nulos en categorias",
+        nulos <= reglas["nulos_categorias_max"],
+        f"maximo {nulos:.1%} por columna (limite {reglas['nulos_categorias_max']:.0%})",
+        critica=False,
+    )
     return {
         "filas": int(len(gold)),
         "reglas": resultados,

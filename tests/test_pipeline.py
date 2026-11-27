@@ -139,3 +139,24 @@ def test_analisis_reproduce_el_efecto_del_999(proyecto):
     assert con["maximo"] == 999 and sin["maximo"] == 180
     assert con["media"] > sin["media"]
     assert 0 <= informe["asociaciones"]["estado_por_sede_chi2"]["p"] <= 1
+
+
+def test_warehouse_abierto_por_otro_programa_da_un_mensaje_claro(proyecto, monkeypatch):
+    import os
+    import time
+
+    pipeline.ejecutar_todo(proyecto)
+    db = cargar_config(proyecto)["rutas"]["warehouse"]
+    antes = db.read_bytes()
+    gold = pd.read_csv(cargar_config(proyecto)["rutas"]["gold"] / "gold_data.csv")
+
+    def bloqueado(*a, **k):
+        raise PermissionError("archivo en uso")
+
+    monkeypatch.setattr(os, "replace", bloqueado)
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    from src.load.load_datawarehouse import cargar_datos
+
+    with pytest.raises(PermissionError, match="otro programa"):
+        cargar_datos(gold, db)
+    assert db.read_bytes() == antes

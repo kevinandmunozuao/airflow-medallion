@@ -33,3 +33,5 @@ reglas:
   graduados_coherentes_minimo: 0.90
   cobertura_historico_minima: 0.90
   filas_minimas_gold: 1
+  nulos_categorias_max: 0.05
+  anio_ingreso_reciente: 2024

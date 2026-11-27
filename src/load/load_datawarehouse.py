@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import time
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,21 @@ def _historial_de_cargas(ruta_db: Path) -> pd.DataFrame | None:
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='dw_cargas'"
         ).fetchone()
         return pd.read_sql("SELECT * FROM dw_cargas", con) if existe else None
+
+
+def _reemplazar(temporal: Path, destino: Path, intentos: int = 5, espera: float = 1.0) -> None:
+    """Reemplaza el warehouse; en Windows falla si otro programa lo tiene abierto, por eso se reintenta."""
+    for intento in range(1, intentos + 1):
+        try:
+            os.replace(temporal, destino)
+            return
+        except PermissionError:
+            if intento == intentos:
+                raise PermissionError(
+                    f"No se pudo reemplazar {destino.name}: hay otro programa con la base abierta. "
+                    "Cierre las conexiones al warehouse y repita la ejecucion; la base anterior sigue intacta."
+                ) from None
+            time.sleep(espera)
 
 
 def cargar_datos(
@@ -59,7 +75,7 @@ def cargar_datos(
                 "INSERT INTO dw_cargas VALUES (?, ?, ?)", [(ahora, t, n) for t, n in filas.items()]
             )
             con.commit()
-        os.replace(temporal, ruta_db)
+        _reemplazar(temporal, ruta_db)
     except Exception:
         temporal.unlink(missing_ok=True)
         raise

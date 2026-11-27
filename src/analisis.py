@@ -85,7 +85,7 @@ def pruebas_de_asociacion(gold: pd.DataFrame) -> dict:
     return resultado
 
 
-def coherencia_graduados(gold: pd.DataFrame, minimo_creditos: int) -> dict:
+def coherencia_graduados(gold: pd.DataFrame, minimo_creditos: int, anio_reciente: int) -> dict:
     graduados = gold[gold["student_status"] == "Graduado"]
     con_creditos = graduados.dropna(subset=["credits_completed"])
     activos = gold[gold["student_status"] == "Activo"].dropna(subset=["credits_completed"])
@@ -93,7 +93,8 @@ def coherencia_graduados(gold: pd.DataFrame, minimo_creditos: int) -> dict:
         "graduados": int(len(graduados)),
         "graduados_con_creditos": int(len(con_creditos)),
         "con_creditos_suficientes": int((con_creditos["credits_completed"] >= minimo_creditos).sum()),
-        "ingresaron_desde_2024": int((graduados["enrollment_year"] >= 2024).sum()),
+        "ingresaron_desde_el_anio_reciente": int((graduados["enrollment_year"] >= anio_reciente).sum()),
+        "anio_reciente": anio_reciente,
         "creditos_medios_graduados": _redondear(con_creditos["credits_completed"].mean(), 1),
         "creditos_medios_activos": _redondear(activos["credits_completed"].mean(), 1),
     }
@@ -131,7 +132,9 @@ def analizar(base_dir=None) -> dict:
         "poblacion": perfil_poblacion(gold, cfg),
         "efecto_valor_centinela": efecto_valor_centinela(gold, cfg),
         "asociaciones": pruebas_de_asociacion(gold),
-        "graduados": coherencia_graduados(gold, cfg["reglas"]["creditos_graduacion_min"]),
+        "graduados": coherencia_graduados(
+            gold, cfg["reglas"]["creditos_graduacion_min"], cfg["reglas"]["anio_ingreso_reciente"]
+        ),
     }
     reportes = cfg["rutas"]["reportes"]
     reportes.mkdir(parents=True, exist_ok=True)
