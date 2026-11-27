@@ -70,7 +70,3 @@ La base SQLite contiene tres tablas de datos y una de auditoría:
 
 La carga escribe el warehouse en un archivo temporal y lo reemplaza de una sola vez, de modo que una falla no deja tablas a medias. Cada carga reemplaza las tablas de datos y agrega una fila por tabla en `dw_cargas`. Repetir la ejecución no duplica estudiantes y deja el historial de cuándo se cargó.
 
-## Cambios previstos
-
-- Reemplazar SQLite por PostgreSQL: el cambio queda en `load/load_datawarehouse.py`.
-- Programar la ejecución: cambiar `schedule=None` por `"@daily"` o una expresión cron en el DAG.

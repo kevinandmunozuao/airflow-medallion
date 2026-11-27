@@ -1,10 +1,10 @@
-2026-11-27 01:38:10 [OK] gold con filas: 250 filas
-2026-11-27 01:38:10 [OK] student_id unico: 0 repetidos
-2026-11-27 01:38:10 [OK] student_id sin nulos: 0 nulos
-2026-11-27 01:38:10 [OK] promedio dentro de rango: min=2.24 max=4.90
-2026-11-27 01:38:10 [OK] anio de ingreso valido: min=2019 max=2025
-2026-11-27 01:38:10 [OK] creditos dentro de rango: max=180 (limite 250)
-2026-11-27 01:38:10 [OK] creditos por periodo plausibles: max=21.0 (limite 30)
-2026-11-27 01:38:10 [OK] cobertura del historial: 94.0% con historial (minimo 90%)
-2026-11-27 01:38:10 [AVISO] graduados con avance coherente: 24.2% de 33 graduados con al menos 120 creditos (minimo 90%)
-2026-11-27 01:38:10 [OK] nulos en categorias: maximo 2.4% por columna
+2026-11-27 01:59:41 [OK] gold con filas: 250 filas
+2026-11-27 01:59:41 [OK] student_id unico: 0 repetidos
+2026-11-27 01:59:41 [OK] student_id sin nulos: 0 nulos
+2026-11-27 01:59:41 [OK] promedio dentro de rango: min=2.24 max=4.90
+2026-11-27 01:59:41 [OK] anio de ingreso valido: min=2019 max=2025
+2026-11-27 01:59:41 [OK] creditos dentro de rango: max=180 (limite 250)
+2026-11-27 01:59:41 [OK] creditos por periodo plausibles: max=21.0 (limite 30)
+2026-11-27 01:59:41 [OK] cobertura del historial: 94.0% con historial (minimo 90%)
+2026-11-27 01:59:41 [AVISO] graduados con avance coherente: 24.2% de 33 graduados con al menos 120 creditos (minimo 90%)
+2026-11-27 01:59:41 [OK] nulos en categorias: maximo 2.4% por columna (limite 5%)

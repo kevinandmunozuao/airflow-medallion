@@ -63,7 +63,7 @@ Probamos si el promedio se asocia con el estado, el programa, la sede, el géner
 | Promedio y edad (n = 221) | Spearman | rho = -0,016 | 0,811 |
 | Estado por sede | Chi cuadrado, 4 gl | 7,52 | 0,111 |
 
-Ninguna asociación resulta significativa. Las diferencias de promedio entre grupos son menores que un tercio de la desviación estándar. Con 225 registros y datos sintéticos, este resultado no sugiere que la limpieza haya creado relaciones entre variables.
+Ninguna asociación resulta significativa. La diferencia entre la media más alta y la más baja es de 0,15 por estado, 0,20 por programa, 0,07 por sede y 0,05 por género, frente a una desviación estándar de 0,47. Con 225 registros y datos sintéticos, este resultado no sugiere que la limpieza haya creado relaciones entre variables.
 
 La asociación entre estado y sede es la más cercana al umbral. En Norte el 29,6 % de los estudiantes está suspendido, frente al 13,8 % en Central y el 15,9 % en Sur. Con p = 0,111 no podemos afirmar una diferencia real, pero es la primera cifra que revisaríamos con más datos.
 
@@ -77,9 +77,9 @@ Es una contradicción entre campos y no se puede corregir con una regla de forma
 
 | Medida | Resultado |
 |---|---|
-| Ejecuciones del DAG | 6, todas exitosas, con las 5 tareas en verde |
+| Ejecuciones del DAG | 7, todas exitosas, con las 5 tareas en verde |
 | Duración | Entre 7,4 y 10,0 s en régimen normal; 18,2 s y 17,4 s en las dos ejecuciones posteriores a levantar o recrear los servicios |
-| Pruebas automáticas | 32 en unos 6 s, más una del DAG que se ejecuta en CI con Airflow instalado |
+| Pruebas automáticas | 33 en unos 7 s, más una del DAG que se ejecuta en CI con Airflow instalado |
 | Carga repetida | No duplica estudiantes; cada carga queda en `dw_cargas` |
 | Importación del DAG | Sin errores (`airflow dags list-import-errors`) |
 

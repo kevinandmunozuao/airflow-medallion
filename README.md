@@ -94,7 +94,7 @@ Para detener los servicios: `docker compose down`. Con la opción `-v` también 
 
 ## Evidencias
 
-- [Interfaz del DAG: historial por tarea y las seis ejecuciones exitosas](docs/evidencias/01_dag_grafo_y_ejecuciones.png)
+- [Interfaz del DAG: historial por tarea y pestaña Ejecuciones](docs/evidencias/01_dag_grafo_y_ejecuciones.png)
 - [Grafo de dependencias](docs/evidencias/02_grafo_dag.png)
 - [Duración de cada ejecución](docs/evidencias/ejecuciones.txt)
 - [Registro de la tarea de calidad](docs/evidencias/log_verificar_calidad.txt)

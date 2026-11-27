@@ -57,7 +57,7 @@ Una regla crítica incumplida lanza `CalidadError`, la tarea falla y la carga no
 
 ## Pruebas
 
-Las 32 pruebas de `tests/` cubren:
+Las 33 pruebas de `tests/` cubren:
 
 - Cada formato de fecha y los casos que deben devolver nulo.
 - Estandarización de categorías, correos, teléfonos y nombres.

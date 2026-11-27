@@ -58,7 +58,7 @@
     {
       "regla": "nulos en categorias",
       "cumple": true,
-      "detalle": "maximo 2.4% por columna",
+      "detalle": "maximo 2.4% por columna (limite 5%)",
       "critica": false
     }
   ],

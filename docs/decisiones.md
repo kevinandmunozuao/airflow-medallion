@@ -2,9 +2,9 @@
 
 ## DEC-001: La lógica vive en `src/` y el DAG coordina
 
-El tutorial del curso pone el código de cada capa dentro de las tareas del DAG, lo que obliga a levantar Airflow para probar cualquier cambio. Nosotros dejamos cada paso como una función de `src/pipeline.py`, y las tareas del DAG importan esa función y la ejecutan con la ruta del proyecto montado.
+El tutorial del docente ("Apache Airflow en Windows con WSL2 y Docker", octubre de 2026) pone el código de cada capa dentro de las tareas del DAG, lo que obliga a levantar Airflow para probar cualquier cambio. Nosotros dejamos cada paso como una función de `src/pipeline.py`, y las tareas del DAG importan esa función y la ejecutan con la ruta del proyecto montado.
 
-Las 32 pruebas corren en unos 6 segundos sin contenedores, y `main.py` ejecuta el mismo flujo sin Airflow. El costo es una capa de importación que hay que mantener cuando se renombra una función.
+Las 33 pruebas corren en unos 7 segundos sin contenedores, y `main.py` ejecuta el mismo flujo sin Airflow. El costo es una capa de importación que hay que mantener cuando se renombra una función.
 
 ## DEC-002: Los valores inválidos pasan a nulo y no se imputan
 
@@ -16,7 +16,7 @@ Un nulo se puede contar y reportar, y un valor imputado se confunde con uno real
 
 Los archivos mezclan cinco formatos de texto. Los más ambiguos son `DD/MM/AAAA` y `MM-DD-AAAA`, porque para los días del 1 al 12 se leen igual.
 
-En las 265 fechas con ese aspecto de los dos archivos, las que llevan barra tienen el primer campo mayor que 12 en 107 casos y nunca el segundo. Las que llevan guion numérico tienen el segundo campo mayor que 12 en 120 casos y nunca el primero. Cada separador corresponde a un orden distinto de campos. Los 8 pares de registros duplicados cuyas fechas están escritas en formatos distintos coinciden con esta regla.
+En las 265 fechas con ese aspecto de los dos archivos, las que llevan barra tienen el primer campo mayor que 12 en 107 casos y nunca el segundo. Las que llevan guion numérico tienen el segundo campo mayor que 12 en 120 casos y nunca el primero. Cada separador corresponde a un orden distinto de campos. Los 6 pares de registros básicos duplicados cuyas fechas están escritas en formatos distintos coinciden con esta regla.
 
 La barra se interpreta como día y mes. El guion numérico se interpreta como mes y día, con respaldo a día y mes si el primero no es válido. Es una inferencia respaldada por los datos y no una garantía: debería confirmarse con la fuente. La función `parsear_fecha` concentra la regla y tiene una prueba por formato.
 
@@ -40,13 +40,13 @@ Un identificador repetido o un promedio de 9,5 corrompen cualquier análisis pos
 
 ## DEC-007: Los umbrales de negocio vienen de la configuración
 
-Los rangos de promedio, años, edad, créditos y períodos, y las bandas de promedio están en `config/config.yaml`. Las funciones de limpieza, perfilado, integración y calidad reciben esos valores como argumento y no definen valores por defecto. Cambiar la escala de calificaciones o el máximo de créditos no exige tocar código ni reconstruir la imagen, y el perfilado y la limpieza siempre usan el mismo umbral.
+Los rangos de promedio, años, edad, créditos y períodos, las bandas de promedio y los límites de las reglas informativas están en `config/config.yaml`. Las funciones de limpieza, perfilado, integración y calidad reciben esos valores como argumento y no definen valores por defecto. Cambiar la escala de calificaciones o el máximo de créditos no exige tocar código ni reconstruir la imagen, y el perfilado y la limpieza siempre usan el mismo umbral.
 
 ## DEC-008: Carga atómica e idempotente con registro de auditoría
 
 La carga escribe el warehouse completo en un archivo temporal y lo reemplaza de una sola vez. Si falla una tabla, el warehouse anterior queda intacto, cosa que verifica una prueba con un fallo simulado en la segunda tabla. Las tablas de datos se reemplazan en cada carga y `dw_cargas` conserva el historial de todas las cargas.
 
-Repetir una ejecución no duplica estudiantes, pero cada intento exitoso agrega sus filas a `dw_cargas`.
+Repetir una ejecución no duplica estudiantes, pero cada intento exitoso agrega sus filas a `dw_cargas`. En Windows el reemplazo del archivo falla si otro programa tiene abierta la base; la carga reintenta cinco veces y, si no lo logra, deja un mensaje claro y el warehouse anterior intacto.
 
 ## DEC-009: SQLite como Data Warehouse de laboratorio
 

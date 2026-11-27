@@ -39,6 +39,7 @@ EOF
 | `ModuleNotFoundError` en una tarea | Falta una dependencia en la imagen | Agregarla a `airflow/requirements-airflow.txt` y ejecutar `docker compose build`, `down` y `up -d` |
 | `FileNotFoundError` en una tarea | Se usó una ruta de Windows dentro del contenedor | Usar rutas relativas a `/opt/airflow/medallon` |
 | La tarea de calidad falla | Una regla crítica no se cumple | Abrir `reports/calidad_gold.json` y revisar el detalle de la regla |
+| `PermissionError` al cargar el warehouse en Windows | Otro programa tiene abierto `warehouse.db` (un cliente SQL, por ejemplo) | Cerrar la conexión y repetir la ejecución; la base anterior queda intacta |
 | El puerto 8080 está ocupado | Otro servicio lo usa | Cambiar `"8080:8080"` en `docker-compose.yaml` |
 | Airflow arranca lento o se detiene | Poca memoria para Docker | Asignar al menos 4 GB en Docker Desktop |
 | `ls` o `cat` dentro del contenedor devuelve una ruta de Git | Git Bash convierte las rutas que empiezan por `/` | Anteponer `MSYS_NO_PATHCONV=1` al comando |

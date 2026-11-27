@@ -161,7 +161,8 @@
     "graduados": 35,
     "graduados_con_creditos": 33,
     "con_creditos_suficientes": 8,
-    "ingresaron_desde_2024": 12,
+    "ingresaron_desde_el_anio_reciente": 12,
+    "anio_reciente": 2024,
     "creditos_medios_graduados": 84.2,
     "creditos_medios_activos": 69.9
   }
