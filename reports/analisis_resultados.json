@@ -1,0 +1,168 @@
+{
+  "poblacion": {
+    "estudiantes": 250,
+    "con_historial": 235,
+    "promedio": {
+      "n": 225,
+      "media": 3.55,
+      "mediana": 3.58,
+      "desviacion": 0.47,
+      "minimo": 2.24,
+      "maximo": 4.9
+    },
+    "bandas": {
+      "Medio": 163,
+      "Alto": 34,
+      "Bajo": 28,
+      "Sin dato": 25
+    },
+    "estados": {
+      "Activo": 164,
+      "Suspendido": 47,
+      "Graduado": 35,
+      "nan": 4
+    },
+    "promedio_por_estado": {
+      "Activo": {
+        "count": 146,
+        "mean": 3.54
+      },
+      "Graduado": {
+        "count": 33,
+        "mean": 3.49
+      },
+      "Suspendido": {
+        "count": 44,
+        "mean": 3.64
+      }
+    },
+    "creditos_por_periodo": {
+      "mean": 16.0,
+      "std": 1.8,
+      "min": 12.0,
+      "max": 21.0
+    }
+  },
+  "efecto_valor_centinela": {
+    "global_con_999": {
+      "n": 227,
+      "media": 77.3,
+      "desviacion": 79.4,
+      "maximo": 999.0
+    },
+    "global_sin_999": {
+      "n": 226,
+      "media": 73.2,
+      "desviacion": 50.5,
+      "maximo": 180.0
+    },
+    "por_programa": [
+      {
+        "program": "Administración de Empresas",
+        "con_999": 77.0,
+        "sin_999": 77.0,
+        "estudiantes": 33
+      },
+      {
+        "program": "Arquitectura",
+        "con_999": 62.1,
+        "sin_999": 62.1,
+        "estudiantes": 19
+      },
+      {
+        "program": "Biología",
+        "con_999": 74.1,
+        "sin_999": 74.1,
+        "estudiantes": 24
+      },
+      {
+        "program": "Contaduría",
+        "con_999": 76.7,
+        "sin_999": 76.7,
+        "estudiantes": 24
+      },
+      {
+        "program": "Derecho",
+        "con_999": 131.8,
+        "sin_999": 65.1,
+        "estudiantes": 16
+      },
+      {
+        "program": "Economía",
+        "con_999": 90.7,
+        "sin_999": 90.7,
+        "estudiantes": 27
+      },
+      {
+        "program": "Ingeniería Industrial",
+        "con_999": 73.3,
+        "sin_999": 73.3,
+        "estudiantes": 28
+      },
+      {
+        "program": "Ingeniería de Sistemas",
+        "con_999": 62.5,
+        "sin_999": 62.5,
+        "estudiantes": 22
+      },
+      {
+        "program": "Marketing",
+        "con_999": 56.1,
+        "sin_999": 56.1,
+        "estudiantes": 29
+      },
+      {
+        "program": "Psicología",
+        "con_999": 84.5,
+        "sin_999": 84.5,
+        "estudiantes": 25
+      }
+    ]
+  },
+  "asociaciones": {
+    "promedio_por_student_status_kruskal": {
+      "grupos": 3,
+      "p": 0.253
+    },
+    "promedio_por_program_kruskal": {
+      "grupos": 10,
+      "p": 0.83
+    },
+    "promedio_por_campus_kruskal": {
+      "grupos": 3,
+      "p": 0.824
+    },
+    "promedio_por_gender_kruskal": {
+      "grupos": 2,
+      "p": 0.535
+    },
+    "promedio_y_credits_completed_spearman": {
+      "n": 216,
+      "rho": 0.081,
+      "p": 0.236
+    },
+    "promedio_y_edad_spearman": {
+      "n": 221,
+      "rho": -0.016,
+      "p": 0.811
+    },
+    "estado_por_sede_chi2": {
+      "chi2": 7.52,
+      "gl": 4,
+      "p": 0.111
+    },
+    "suspendidos_por_sede": {
+      "Campus Central": 0.138,
+      "Campus Norte": 0.296,
+      "Campus Sur": 0.159
+    }
+  },
+  "graduados": {
+    "graduados": 35,
+    "graduados_con_creditos": 33,
+    "con_creditos_suficientes": 8,
+    "ingresaron_desde_2024": 12,
+    "creditos_medios_graduados": 84.2,
+    "creditos_medios_activos": 69.9
+  }
+}

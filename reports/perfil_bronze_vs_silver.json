@@ -1,0 +1,67 @@
+{
+  "silver_basico": {
+    "filas_bronze": 264,
+    "filas_silver": 250,
+    "ids_repetidos_bronze": 14,
+    "formatos_fecha_nacimiento": {
+      "DD/MM/AAAA": 59,
+      "AAAA-MM-DD": 51,
+      "Mes DD, AAAA": 51,
+      "DD-Mes-AAAA": 50,
+      "MM-DD-AAAA": 49,
+      "nulo": 4
+    },
+    "fechas_nacimiento_nulas_bronze": 4,
+    "fechas_nacimiento_no_interpretables": 1,
+    "fechas_nacimiento_nulas_silver": 5,
+    "variantes_distintas": {
+      "gender": {
+        "bronze": 8,
+        "silver": 2
+      },
+      "program": {
+        "bronze": 21,
+        "silver": 10
+      },
+      "campus": {
+        "bronze": 9,
+        "silver": 3
+      },
+      "student_status": {
+        "bronze": 7,
+        "silver": 3
+      }
+    },
+    "valores_con_espacios_o_mayusculas": {
+      "program": 18,
+      "campus": 18,
+      "student_status": 10
+    },
+    "anios_fuera_de_rango_enviados_a_nulo": 2,
+    "telefonos_sin_formato_estandar_bronze": 25,
+    "correos_con_mayusculas_bronze": 23
+  },
+  "silver_historico": {
+    "filas_bronze": 250,
+    "filas_silver": 235,
+    "ids_repetidos_bronze": 15,
+    "formatos_fecha_actualizacion": {
+      "AAAA-MM-DD": 89,
+      "DD/MM/AAAA": 79,
+      "MM-DD-AAAA": 78,
+      "nulo": 3,
+      "otro": 1
+    },
+    "fechas_actualizacion_no_interpretables": 1,
+    "promedios_con_coma_decimal_bronze": 15,
+    "promedios_fuera_de_rango_bronze": 2,
+    "creditos_con_texto_bronze": 10,
+    "creditos_negativos_bronze": 1,
+    "creditos_sobre_el_maximo_bronze": 1,
+    "periodos_fuera_de_rango_bronze": 2,
+    "promedios_nulos": {
+      "bronze": 8,
+      "silver": 10
+    }
+  }
+}

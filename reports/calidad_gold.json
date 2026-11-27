@@ -1,0 +1,66 @@
+{
+  "filas": 250,
+  "reglas": [
+    {
+      "regla": "gold con filas",
+      "cumple": true,
+      "detalle": "250 filas",
+      "critica": true
+    },
+    {
+      "regla": "student_id unico",
+      "cumple": true,
+      "detalle": "0 repetidos",
+      "critica": true
+    },
+    {
+      "regla": "student_id sin nulos",
+      "cumple": true,
+      "detalle": "0 nulos",
+      "critica": true
+    },
+    {
+      "regla": "promedio dentro de rango",
+      "cumple": true,
+      "detalle": "min=2.24 max=4.90",
+      "critica": true
+    },
+    {
+      "regla": "anio de ingreso valido",
+      "cumple": true,
+      "detalle": "min=2019 max=2025",
+      "critica": true
+    },
+    {
+      "regla": "creditos dentro de rango",
+      "cumple": true,
+      "detalle": "max=180 (limite 250)",
+      "critica": true
+    },
+    {
+      "regla": "creditos por periodo plausibles",
+      "cumple": true,
+      "detalle": "max=21.0 (limite 30)",
+      "critica": true
+    },
+    {
+      "regla": "cobertura del historial",
+      "cumple": true,
+      "detalle": "94.0% con historial (minimo 90%)",
+      "critica": false
+    },
+    {
+      "regla": "graduados con avance coherente",
+      "cumple": false,
+      "detalle": "24.2% de 33 graduados con al menos 120 creditos (minimo 90%)",
+      "critica": false
+    },
+    {
+      "regla": "nulos en categorias",
+      "cumple": true,
+      "detalle": "maximo 2.4% por columna",
+      "critica": false
+    }
+  ],
+  "aprobado": true
+}
