@@ -1,0 +1,31 @@
+# Secretos y entorno
+.env
+airflow/.env
+.venv/
+venv/
+
+# Configuracion generada por Airflow (contiene claves propias de cada instalacion)
+airflow/config/airflow.cfg
+
+# Generados por Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Generados por Airflow
+airflow/logs/*
+!airflow/logs/.gitkeep
+
+# Resultados regenerables por el pipeline (reports/ si se versiona como evidencia)
+data/silver/*
+!data/silver/.gitkeep
+data/gold/*
+!data/gold/.gitkeep
+data/warehouse/*
+!data/warehouse/.gitkeep

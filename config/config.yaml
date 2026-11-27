@@ -1,0 +1,35 @@
+rutas:
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  warehouse: data/warehouse/warehouse.db
+  reportes: reports
+
+archivos:
+  bronze_basico: students_basic.csv
+  bronze_historico: students_historical_gp.csv
+  silver_basico: silver_students.csv
+  silver_historico: silver_historical.csv
+  gold_estudiantes: gold_data.csv
+  gold_programa: gold_resumen_programa.csv
+  gold_campus_estado: gold_resumen_campus_estado.csv
+
+reglas:
+  fecha_referencia: "2026-08-31"
+  anio_ingreso_min: 2000
+  anio_ingreso_max: 2026
+  edad_min: 15
+  edad_max: 80
+  promedio_min: 0.0
+  promedio_max: 5.0
+  promedio_bajo: 3.0
+  promedio_alto: 4.0
+  creditos_min: 0
+  creditos_max: 250
+  periodos_min: 1
+  periodos_max: 20
+  creditos_por_periodo_max: 30
+  creditos_graduacion_min: 120
+  graduados_coherentes_minimo: 0.90
+  cobertura_historico_minima: 0.90
+  filas_minimas_gold: 1

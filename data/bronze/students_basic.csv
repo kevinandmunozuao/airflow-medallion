@@ -1,0 +1,265 @@
+﻿student_id,first_name,last_name,gender,birth_date,program,campus,enrollment_year,student_status,institutional_email,phone_number
+10001,Ana,Rojas Díaz,F,2000-09-30,Psicología,Campus Sur,2020.0,Activo,ana.10001@uni.edu,+57 328 532 1520
+10002,Laura,Fernández Gómez,F,01/09/2003,Ingeniería de Sistemas,Campus Sur,2023.0,Activo,laura.10002@alumnos.uni.edu,+57 317 559 5557
+10003,Valentina,Medina Morales,F,10-25-2001,Psicología,Campus Norte,2021.0,Activo,valentina.10003@uni.edu,+57 312 489 2584
+10004,David,Herrera Díaz,M,24-Oct-1997,Marketing,Campus Sur,2019.0,Activo,david.10004@alumnos.uni.edu,+57 312 665 5803
+10005,Nicolás,Fernández Medina,M,"October 12, 1998",Economía,Campus Central,2019.0,Activo,nicolas.10005@uni.edu,+57 313 489 5554
+10006,David,Rodríguez Flores,M,2001-12-26,Derecho,Campus Sur,2020.0,Suspendido,david.10006@uni.edu,+57 329 750 3803
+10007,Valentina,Ortiz Rivera,F,10/01/2001,Contaduría,Campus Norte,2024.0,Suspendido,valentina.10007@alumnos.uni.edu,+57 311 334 1525
+10008,Tomás,Díaz López,M,05-14-2000,Arquitectura,Campus Norte,2023.0,Suspendido,tomas.10008@alumnos.uni.edu,+57 322 758 8517
+10009,Paula,Pérez Gómez,F,10-May-2006,Contaduría,Campus Central,2023.0,Suspendido,paula.10009@alumnos.uni.edu,+57 328 508 6930
+10010,Camila,Castro Vargas,F,"January 08, 1999",Ingeniería de Sistemas,Campus Norte,2025.0,Activo,camila.10010@uni.edu,+57 323 710 2040
+10011,Tomás,Herrera Ortiz,M,2003-12-08,Contaduría,Campus Norte,2021.0,Suspendido,tomas.10011@uni.edu,+57 327 868 5371
+10012,Pedro,Torres Morales,M,10/10/1999,Ingeniería de Sistemas,Campus Sur,2022.0,Suspendido,pedro.10012@alumnos.uni.edu,+57 326 880 3927
+10013,Lucía,Silva Castro,F,09-18-1999,Psicología,Campus Central,2020.0,Activo,lucia.10013@uni.edu,+57 329 431 9005
+10014,Sofía,Flores Torres,F,07-Sep-2000,Economía,Campus Sur,2019.0,Activo,sofia.10014@uni.edu,+57 325 935 2133
+10015,Camila,Navarro Vargas,F,"June 20, 2005",Psicología,Campus Central,2023.0,Graduado,camila.10015@alumnos.uni.edu,+57 316 652 4295
+10016,Tomás,Navarro Silva,M,2002-03-10,Contaduría,Campus Central,2022.0,Activo,tomas.10016@uni.edu,+57 317 165 6539
+10017,Julia,Ruiz Gómez,F,22/08/2000,Ingeniería de Sistemas,Campus Norte,2020.0,Suspendido,julia.10017@uni.edu,+57 317 169 1514
+10018,Juan,Castro Gómez,M,02-14-2001,Marketing,Campus Norte,2024.0,Graduado,juan.10018@uni.edu,+57 328 690 8744
+10019,Marta,Morales Fernández,F,22-Jan-1999,Ingeniería Industrial,Campus Central,2019.0,Activo,marta.10019@alumnos.uni.edu,+57 324 984 1887
+10020,María,Rivera Rojas,,"October 21, 2001",Administración de Empresas,Campus Norte,2025.0,Activo,maria.10020@uni.edu,+57 327 559 3296
+10021,Andrés,Díaz Ortiz,,2000-10-20,Administración de Empresas,Campus Central,2025.0,Graduado,andres.10021@uni.edu,+57 311 767 9856
+10022,Laura,Gómez Rodríguez,,23/07/2002,Marketing,Campus Norte,2022.0,Activo,laura.10022@uni.edu,+57 315 488 1035
+10023,Santiago,Ortiz Torres,,09-29-2002,Contaduría,Campus Sur,2024.0,Suspendido,santiago.10023@alumnos.uni.edu,+57 314 294 5861
+10024,María,Mendoza Rojas,,14-Oct-1997,Arquitectura,Campus Norte,2019.0,Activo,maria.10024@alumnos.uni.edu,+57 326 973 9701
+10025,María,Castro López,F,"June 15, 2002",Administración de Empresas,,2020.0,Activo,maria.10025@uni.edu,+57 322 222 5033
+10026,Rocío,López Morales,F,2005-05-16,Biología,,2023.0,Activo,rocio.10026@alumnos.uni.edu,+57 316 785 6147
+10027,Paula,Rivera Pérez,F,14/07/2005,Derecho,,2024.0,Activo,paula.10027@uni.edu,+57 310 569 2638
+10028,Fernanda,Fernández Castro,F,12-22-2000,Arquitectura,,2020.0,Activo,fernanda.10028@alumnos.uni.edu,+57 319 261 8179
+10029,Alejandro,Silva Castro,M,02-Feb-1998,Contaduría,,2024.0,Suspendido,alejandro.10029@uni.edu,+57 314 370 2891
+10030,Fernanda,Pérez Díaz,F,"February 28, 2001",Economía,,2023.0,Activo,fernanda.10030@uni.edu,+57 318 617 9004
+10031,Carlos,López Silva,M,2002-10-01,Derecho,Campus Norte,2025.0,,carlos.10031@alumnos.uni.edu,+57 314 752 5291
+10032,Natalia,Ruiz Medina,F,18/10/2002,Ingeniería de Sistemas,Campus Norte,2023.0,,natalia.10032@uni.edu,+57 327 136 7049
+10033,Isabella,Pérez Martínez,F,06-16-2001,Ingeniería de Sistemas,Campus Central,2021.0,,isabella.10033@uni.edu,+57 313 462 7658
+10034,Daniela,Rodríguez Rodríguez,F,24-Oct-2000,Ingeniería de Sistemas,Campus Norte,2022.0,,daniela.10034@alumnos.uni.edu,+57 323 921 5065
+10035,Andrés,Medina Sánchez,M,"April 16, 2002",,Campus Central,2025.0,Activo,andres.10035@uni.edu,+57 324 458 6000
+10036,Daniela,García Navarro,F,2000-03-02,,Campus Central,2022.0,Activo,daniela.10036@alumnos.uni.edu,+57 321 756 9346
+10037,Emilio,Ramírez García,M,18/04/1999,,Campus Sur,2021.0,Activo,emilio.10037@uni.edu,+57 313 710 8119
+10038,Miguel,Morales Herrera,M,09-13-1998,Ingeniería Industrial,Campus Sur,,Activo,miguel.10038@alumnos.uni.edu,+57 311 825 8144
+10039,Gabriela,Ruiz Navarro,F,25-Jan-2006,Economía,Campus Central,,Activo,gabriela.10039@uni.edu,+57 320 738 6143
+10040,Lucía,Castro Torres,F,"June 24, 2005",Arquitectura,Campus Central,,Suspendido,lucia.10040@alumnos.uni.edu,+57 327 230 4143
+10041,Tomás,Navarro Rojas,M,,Biología,Campus Sur,2020.0,Activo,tomas.10041@alumnos.uni.edu,+57 327 953 1006
+10042,Daniel,Fernández Morales,M,,Biología,Campus Sur,2023.0,Activo,daniel.10042@alumnos.uni.edu,+57 324 552 4501
+10043,Andrés,Navarro López,M,,Biología,Campus Central,2023.0,Activo,andres.10043@uni.edu,+57 319 330 4262
+10044,Ana,Martínez Gómez,F,,Administración de Empresas,Campus Central,2023.0,Activo,ana.10044@uni.edu,+57 322 606 7547
+10045,Camila,Silva Medina,F,"January 23, 1998",Administración de Empresas,Campus Central,2025.0,Activo,,+57 326 575 1822
+10046,Sofía,Ortiz Pérez,F,2003-07-21,Contaduría,Campus Sur,2022.0,Graduado,,+57 324 727 9270
+10047,Emilio,Ortiz Rodríguez,M,05/05/2006,Marketing,Campus Central,2025.0,Activo,,+57 318 884 9540
+10048,Javier,Díaz Ortiz,M,11-14-1998,Derecho,Campus Norte,2024.0,Activo,,+57 320 653 2320
+10049,Camila,Gómez Rivera,F,24-Oct-1998,Economía,Campus Norte,2020.0,Activo,camila.10049@alumnos.uni.edu,
+10050,Carlos,Fernández Morales,M,"May 15, 2002",Biología,Campus Sur,2025.0,Activo,carlos.10050@alumnos.uni.edu,
+10051,Tomás,Morales Ruiz,M,2006-05-20,Contaduría,Campus Sur,2024.0,Activo,tomas.10051@alumnos.uni.edu,
+10052,Luis,Rivera Ramírez,M,02/07/2005,Ingeniería Industrial,Campus Sur,2024.0,Activo,luis.10052@alumnos.uni.edu,
+10053,Andrea,Mendoza Mendoza,F,09-13-1998,Administración de Empresas,Campus Sur,2019.0,Activo,andrea.10053@uni.edu,
+10054,Tomás,Ramírez Fernández,M,06-Feb-2003,Arquitectura,Campus Central,2021.0,Activo,tomas.10054@alumnos.uni.edu,
+10055,Luis,Rojas Ruiz,M,"August 02, 1998",Economía,Campus Sur,2021.0,Activo,luis.10055@uni.edu,
+10056,Rocío,Pérez Gómez,F,1999-06-02,Administración de Empresas,Campus Sur,2035.0,Activo,rocio.10056@alumnos.uni.edu,+57 318 885 7043
+10057,Rocío,Herrera Rojas,F,17/08/1999,Psicología,Campus Central,1995.0,Activo,rocio.10057@uni.edu,+57 319 689 7149
+10058,Mateo,López Mendoza,M,31/02/2002,Economía,Campus Norte,2025.0,Suspendido,mateo.10058@alumnos.uni.edu,+57 329 924 2983
+10059,Sara,Ruiz Morales,F,19-Oct-1999,Administración de Empresas,Campus Sur,2021.0,Suspendido,correo.invalido#uni.edu,+57 310 969 7882
+10060,Pedro,Morales Flores,M,"February 16, 2005",Marketing,Campus Sur,2025.0,Activo,sin-arroba.uni.edu,+57 315 851 9548
+10061,Alejandro,Ruiz Vargas,M,2003-03-20,Biología,Campus Central,2022.0,Activo,alejandro.10061@uni.edu,12345
+10062,Natalia,Mendoza Herrera,F,29/06/2005,Arquitectura,Campus Norte,2022.0,Activo,natalia.10062@alumnos.uni.edu,999-ABC
+10063,Santiago,Ramírez Díaz,M,09-23-2002,Derecho,Campus Sur,2023.0,Activo,santiago.10063@uni.edu,+57 312 347 7658
+10064,Emilio,Gómez Medina,M,05-May-2003,Marketing,Campus Central,2024.0,Activo,emilio.10064@uni.edu,+57 319 326 7625
+10065,Lucía,Navarro Mendoza,F,"February 20, 2002",Contaduría,Campus Sur,2022.0,Activo,lucia.10065@alumnos.uni.edu,+57 327 438 6764
+10066,Santiago,Torres Díaz,M,2000-08-02,Economía,Campus Central,2019.0,Activo,santiago.10066@uni.edu,+57 316 321 8933
+10067,Nicolás,Castro Herrera,M,05/03/2001,Economía,Campus Central,2019.0,Activo,nicolas.10067@alumnos.uni.edu,+57 315 409 1231
+10068,Paula,Martínez Martínez,F,03-16-2004,Psicología,Campus Sur,2021.0,Activo,paula.10068@uni.edu,+57 310 687 5658
+10069,Pablo,Ortiz Ramírez,M,26-Jan-2000,Derecho,Campus Central,2019.0,Activo,pablo.10069@uni.edu,+57 322 603 2213
+10070,  CAMILA  , pérez mendoza ,F,"June 15, 2003",Administración de Empresas,Campus Norte,2021.0,Activo,camila.10070@alumnos.uni.edu,+57 329 710 4697
+10071,  FERNANDO  , ortiz torres ,M,2004-07-16,Ingeniería Industrial,Campus Central,2023.0,Graduado,fernando.10071@uni.edu,+57 329 857 2625
+10072,  CARLA  , díaz navarro ,F,29/11/1998,Economía,Campus Norte,2020.0,Graduado,carla.10072@uni.edu,+57 315 102 7693
+10073,  ALEJANDRO  , vargas torres ,M,05-14-1998,Derecho,Campus Sur,2020.0,Activo,alejandro.10073@alumnos.uni.edu,+57 312 803 4824
+10074,  NICOLÁS  , navarro fernández ,M,08-Oct-2002,Contaduría,Campus Norte,2019.0,Suspendido,nicolas.10074@uni.edu,+57 318 946 3330
+10075,  MARÍA  , rodríguez torres ,F,"September 03, 2004",Biología,Campus Central,2024.0,Activo,maria.10075@uni.edu,+57 324 805 5982
+10076,  SANTIAGO  , castro ruiz ,M,2003-07-16,Administración de Empresas,Campus Sur,2022.0,Activo,santiago.10076@alumnos.uni.edu,+57 320 718 5102
+10077,  LAURA  , gómez navarro ,F,18/05/2007,Biología,Campus Sur,2025.0,Activo,laura.10077@alumnos.uni.edu,+57 328 141 3870
+10078,  JOSÉ  , silva ortiz ,M,09-23-2000,Psicología,Campus Sur,2021.0,Activo,jose.10078@alumnos.uni.edu,+57 312 581 6700
+10079,  MIGUEL  , ramírez navarro ,M,05-Mar-1999,Psicología,Campus Central,2025.0,Activo,miguel.10079@alumnos.uni.edu,+57 319 778 7561
+10080,Natalia,López Ramírez,F,"October 30, 2000",  ADMINISTRACION DE EMPRESAS  ,Campus Central,2021.0,Graduado,natalia.10080@uni.edu,+57 327 573 7770
+10081,Carla,Castro Flores,F,2004-12-25,  MARKETING  ,Campus Sur,2025.0,Activo,carla.10081@uni.edu,+57 316 373 9998
+10082,Lucía,Ortiz Medina,F,12/08/1999,  INGENIERIA DE SISTEMAS  ,Campus Sur,2019.0,Graduado,lucia.10082@uni.edu,+57 315 418 1224
+10083,Juan,Gómez Sánchez,M,09-13-1998,  PSICOLOGIA  ,Campus Central,2019.0,Suspendido,juan.10083@alumnos.uni.edu,+57 326 822 5479
+10084,Pablo,Vargas Gómez,M,14-Feb-2003,  PSICOLOGIA  ,Campus Central,2023.0,Activo,pablo.10084@uni.edu,+57 312 382 7798
+10085,José,Díaz García,M,"March 04, 2001",  DERECHO  ,Campus Sur,2024.0,Graduado,jose.10085@alumnos.uni.edu,+57 314 557 9824
+10086,David,Ramírez Ruiz,M,2006-07-22,  INGENIERIA INDUSTRIAL  ,Campus Central,2023.0,Activo,david.10086@uni.edu,+57 317 685 7274
+10087,Isabella,Martínez Ramírez,F,17/08/2002,  INGENIERIA INDUSTRIAL  ,Campus Central,2022.0,Suspendido,isabella.10087@uni.edu,+57 325 137 3068
+10088,Pedro,Ortiz Sánchez,M,11-25-2003,  INGENIERIA DE SISTEMAS  ,Campus Sur,2022.0,Activo,pedro.10088@alumnos.uni.edu,+57 314 176 8692
+10089,Miguel,Herrera Medina,M,17-Jun-2002,  ADMINISTRACION DE EMPRESAS  ,Campus Central,2024.0,Suspendido,miguel.10089@alumnos.uni.edu,+57 320 741 8994
+10090,Rocío,López Gómez,F,"January 29, 2005",Derecho, cAMPUS nORTE ,2024.0,Suspendido,rocio.10090@uni.edu,+57 323 200 2646
+10091,Andrés,Medina Torres,M,2000-07-21,Ingeniería de Sistemas, cAMPUS cENTRAL ,2019.0,Activo,andres.10091@alumnos.uni.edu,+57 321 483 8056
+10092,Daniela,Castro Morales,F,07/05/2004,Psicología, cAMPUS nORTE ,2024.0,Activo,daniela.10092@uni.edu,+57 329 991 7267
+10093,Marta,Mendoza Pérez,F,08-09-2000,Derecho, cAMPUS cENTRAL ,2022.0,Activo,marta.10093@uni.edu,+57 324 394 9955
+10094,Laura,Ortiz Flores,F,03-Aug-2004,Ingeniería Industrial, cAMPUS sUR ,2021.0,Activo,laura.10094@alumnos.uni.edu,+57 319 303 7302
+10095,Pedro,Gómez Rivera,M,"May 31, 2004",Biología, cAMPUS cENTRAL ,2021.0,Suspendido,pedro.10095@alumnos.uni.edu,+57 310 949 7484
+10096,Luis,Mendoza Navarro,M,2006-09-23,Ingeniería de Sistemas, cAMPUS sUR ,2024.0,Suspendido,luis.10096@alumnos.uni.edu,+57 319 894 4770
+10097,Javier,Silva Fernández,M,18/12/2004,Psicología, cAMPUS sUR ,2021.0,Activo,javier.10097@uni.edu,+57 319 907 8222
+10098,Julia,Flores Rojas,F,06-23-1999,Derecho, cAMPUS cENTRAL ,2019.0,Suspendido,julia.10098@alumnos.uni.edu,+57 315 305 3165
+10099,José,Castro Díaz,M,14-Oct-1998,Derecho, cAMPUS cENTRAL ,2020.0,Activo,jose.10099@alumnos.uni.edu,+57 313 579 2233
+10100,Daniela,Navarro Rojas,F,"July 25, 2005",Contaduría,Campus Central,2022.0,ACTIVO,daniela.10100@alumnos.uni.edu,+57 310 370 9791
+10101,Natalia,Flores Navarro,F,2006-05-26,Derecho,Campus Sur,2024.0,ACTIVO,natalia.10101@alumnos.uni.edu,+57 313 791 4830
+10102,Luis,Herrera Ruiz,M,05/09/2001,Economía,Campus Sur,2023.0,ACTIVO,luis.10102@alumnos.uni.edu,+57 319 764 7689
+10103,Camila,Martínez Martínez,F,05-31-2001,Administración de Empresas,Campus Norte,2022.0,ACTIVO,camila.10103@uni.edu,+57 322 564 7078
+10104,Nicolás,Rojas Rojas,M,25-Sep-1999,Administración de Empresas,Campus Central,2022.0,GRADUADO,nicolas.10104@alumnos.uni.edu,+57 318 133 7070
+10105,Natalia,Ortiz Gómez,F,"June 20, 2003",Administración de Empresas,Campus Sur,2021.0,ACTIVO,natalia.10105@alumnos.uni.edu,+57 311 507 5520
+10106,Sofía,Ortiz López,F,2001-07-21,Biología,Campus Norte,2020.0,ACTIVO,sofia.10106@alumnos.uni.edu,+57 317 228 4362
+10107,Fernanda,Fernández Mendoza,F,03/06/2000,Economía,Campus Central,2025.0,ACTIVO,fernanda.10107@uni.edu,+57 318 979 3370
+10108,Fernanda,Díaz Rodríguez,F,03-27-1999,Ingeniería de Sistemas,Campus Norte,2024.0,ACTIVO,fernanda.10108@alumnos.uni.edu,+57 317 702 6304
+10109,Valentina,Díaz Martínez,F,04-Jun-1999,Ingeniería Industrial,Campus Sur,2024.0,ACTIVO,valentina.10109@uni.edu,+57 325 559 6931
+10110,Natalia,Castro Gómez,femenino,"June 10, 2005",Ingeniería de Sistemas,Campus Sur,2023.0,Suspendido,natalia.10110@alumnos.uni.edu,+57 324 758 1510
+10111,Marta,Rivera Morales,MASCULINO,2000-07-11,Marketing,Campus Sur,2019.0,Activo,marta.10111@uni.edu,+57 312 429 3430
+10112,Camila,Díaz Herrera,f,06/02/2005,Contaduría,Campus Sur,2023.0,Activo,camila.10112@alumnos.uni.edu,+57 329 643 5831
+10113,José,Herrera Morales,m,02-11-1999,Administración de Empresas,Campus Sur,2025.0,Suspendido,jose.10113@uni.edu,+57 323 562 4743
+10114,Miguel,Ortiz Rivera,Femenino,31-Aug-2002,Administración de Empresas,Campus Central,2024.0,Activo,miguel.10114@alumnos.uni.edu,+57 318 483 3500
+10115,Juan,López López,Masculino,"January 17, 1999",Administración de Empresas,Campus Sur,2022.0,Suspendido,juan.10115@alumnos.uni.edu,+57 314 669 1982
+10116,Pedro,Morales Flores,M,2007-10-19,Ingeniería Industrial,Campus Sur,2024.0,Activo,pedro.10116@alumnos.uni.edu,+57 329 419 6761
+10117,Julia,Castro Fernández,F,26/09/1999,Marketing,Campus Norte,2024.0,Activo,julia.10117@alumnos.uni.edu,+57 327 476 2882
+10118,Nicolás,Gómez Morales,M,09-18-2002,Biología,Campus Sur,2023.0,Suspendido,nicolas.10118@uni.edu,+57 329 773 5381
+10119,Valentina,Díaz Medina,F,19-Oct-1999,Arquitectura,Campus Central,2021.0,Activo,valentina.10119@uni.edu,+57 314 679 7566
+10120,Camila,Rojas Silva,F,"June 20, 2001",Administración de Empresas,Campus Sur,2019.0,Graduado,CAMILA.10120@UNI.EDU,+57 322 529 8432
+10121,Andrés,Flores Torres,M,2002-07-21,Biología,Campus Sur,2021.0,Activo,ANDRES.10121@UNI.EDU,+57 314 261 1815
+10122,Paula,Ortiz Navarro,F,03/10/2002,Biología,Campus Central,2022.0,Activo,PAULA.10122@ALUMNOS.UNI.EDU,+57 316 873 9394
+10123,Sara,Morales Sánchez,F,03-06-2001,Biología,Campus Central,2024.0,Graduado,SARA.10123@ALUMNOS.UNI.EDU,+57 311 325 7475
+10124,Ana,Fernández Torres,F,24-Oct-1998,Psicología,Campus Central,2020.0,Activo,ANA.10124@ALUMNOS.UNI.EDU,+57 313 107 9149
+10125,Andrés,Pérez Rivera,M,"December 22, 2003",Economía,Campus Sur,2024.0,Graduado,ANDRES.10125@ALUMNOS.UNI.EDU,+57 312 506 1693
+10126,Luis,Ortiz López,M,2002-07-11,Biología,Campus Central,2021.0,Graduado,LUIS.10126@ALUMNOS.UNI.EDU,+57 323 396 2887
+10127,Luis,Ramírez Rodríguez,M,27/12/2006,Marketing,Campus Sur,2023.0,Activo,LUIS.10127@UNI.EDU,+57 323 964 2734
+10128,Isabella,Mendoza Rivera,F,09-13-1998,Ingeniería Industrial,Campus Central,2019.0,Suspendido,ISABELLA.10128@ALUMNOS.UNI.EDU,+57 317 441 3754
+10129,Gabriela,Silva Sánchez,F,14-Dec-2003,Economía,Campus Central,2023.0,Activo,GABRIELA.10129@UNI.EDU,+57 317 205 3399
+10130,Mateo,Rodríguez Herrera,M,"September 19, 1999",Administración de Empresas,Campus Norte,2025.0,Suspendido,MATEO.10130@ALUMNOS.UNI.EDU,+57 324 872 8354
+10131,Miguel,Pérez Ortiz,M,1998-10-07,Marketing,Campus Sur,2022.0,Activo,MIGUEL.10131@ALUMNOS.UNI.EDU,+57 328 157 6766
+10132,Lucía,Ortiz Ortiz,F,04/06/1998,Arquitectura,Campus Central,2019.0,Activo,LUCIA.10132@UNI.EDU,+57 329 708 9307
+10133,Fernando,Mendoza Ruiz,M,09-13-2008,Ingeniería de Sistemas,Campus Central,2025.0,Graduado,FERNANDO.10133@UNI.EDU,+57 320 719 8792
+10134,María,Ortiz Sánchez,F,04-Feb-2007,Arquitectura,Campus Sur,2025.0,Activo,MARIA.10134@UNI.EDU,+57 311 353 8172
+10135,José,Castro Herrera,M,"October 13, 1999",Arquitectura,Campus Central,2021.0,Activo,jose.10135@alumnos.uni.edu,3207951857
+10136,Juan,Ramírez Sánchez,M,2004-04-04,Ingeniería Industrial,Campus Central,2024.0,Activo,juan.10136@uni.edu,(+57) 320-183-3317
+10137,Daniel,Silva Medina,M,05/06/2005,Psicología,Campus Sur,2022.0,Suspendido,daniel.10137@uni.edu,573196727171
+10138,Diego,Navarro Medina,M,04-19-2007,Contaduría,Campus Norte,2024.0,Suspendido,diego.10138@alumnos.uni.edu,326.470.1298
+10139,Daniel,Rodríguez Fernández,M,31-Oct-2001,Marketing,Campus Norte,2025.0,Activo,daniel.10139@uni.edu,3141795846
+10140,Gabriela,Ruiz Rojas,F,"June 10, 2005",Ingeniería de Sistemas,Campus Sur,2023.0,Activo,gabriela.10140@uni.edu,(+57) 329-485-3527
+10141,Valentina,Medina Herrera,F,2001-07-11,Marketing,Campus Norte,2020.0,Activo,valentina.10141@alumnos.uni.edu,573175545668
+10142,Javier,Ruiz Gómez,M,21/06/2001,Marketing,Campus Norte,2025.0,Activo,javier.10142@alumnos.uni.edu,324.887.5616
+10143,José,Castro Morales,M,09-13-1999,Economía,Campus Sur,2020.0,Activo,jose.10143@alumnos.uni.edu,3117568873
+10144,Emilio,Sánchez Medina,M,14-Oct-2001,Administración de Empresas,Campus Central,2023.0,Activo,emilio.10144@uni.edu,(+57) 318-560-9410
+10145,Isabella,López Gómez,F,"June 15, 2004",Arquitectura,Campus Norte,2022.0,Activo,isabella.10145@uni.edu,573226147126
+10146,Andrea,López Flores,F,2000-07-08,Arquitectura,Campus Norte,2019.0,Suspendido,andrea.10146@alumnos.uni.edu,314.240.1627
+10147,Pablo,Medina Pérez,M,06/07/2006,Marketing,Campus Central,2024.0,Graduado,pablo.10147@uni.edu,3121195193
+10148,Camila,Ruiz Rojas,F,10-29-2004,Ingeniería Industrial,Campus Norte,2023.0,Activo,camila.10148@uni.edu,(+57) 319-224-1782
+10149,Isabella,Silva Herrera,F,19-Oct-1997,Administración de Empresas,Campus Central,2019.0,Graduado,isabella.10149@uni.edu,573266884963
+10150,Lucía,Morales García,F,"November 23, 2004",Economía,Campus Sur,2021.0,Activo,lucia.10150@uni.edu,+57 312 636 6908
+10151,Gabriela,Ruiz Castro,F,2006-10-27,Contaduría,Campus Norte,2023.0,Activo,gabriela.10151@alumnos.uni.edu,+57 311 750 7338
+10152,Santiago,Rojas García,M,02/01/2002,Administración de Empresas,Campus Central,2025.0,Activo,santiago.10152@uni.edu,+57 328 852 6447
+10153,María,Flores Ruiz,F,10-18-2001,Psicología,Campus Sur,2025.0,Activo,maria.10153@alumnos.uni.edu,+57 315 930 3209
+10154,Natalia,Martínez Torres,F,05-Apr-2000,Economía,Campus Norte,2019.0,Activo,natalia.10154@alumnos.uni.edu,+57 326 507 9897
+10155,Santiago,Martínez Silva,M,"February 22, 2000",Arquitectura,Campus Norte,2021.0,Suspendido,santiago.10155@alumnos.uni.edu,+57 318 227 7029
+10156,Tomás,Rojas Ortiz,M,2003-07-11,Arquitectura,Campus Norte,2022.0,Activo,tomas.10156@alumnos.uni.edu,+57 321 916 9507
+10157,Juan,Rojas Morales,M,20/11/1998,Biología,Campus Norte,2022.0,Graduado,juan.10157@alumnos.uni.edu,+57 320 205 2311
+10158,Daniel,Torres Ortiz,M,10-04-2004,Ingeniería Industrial,Campus Norte,2024.0,Suspendido,daniel.10158@alumnos.uni.edu,+57 321 557 1693
+10159,Alejandro,Morales Díaz,M,04-Mar-2005,Ingeniería de Sistemas,Campus Norte,2025.0,Suspendido,alejandro.10159@alumnos.uni.edu,+57 321 625 3621
+10160,Camila,Herrera Navarro,F,"June 15, 2004",Ingeniería de Sistemas,Campus Norte,2022.0,Activo,camila.10160@uni.edu,+57 321 470 7272
+10161,Rocío,Pérez Navarro,F,2003-01-17,Arquitectura,Campus Central,2021.0,Activo,rocio.10161@uni.edu,+57 326 475 7521
+10162,Santiago,Gómez Sánchez,M,17/04/1998,Psicología,Campus Central,2024.0,Graduado,santiago.10162@alumnos.uni.edu,+57 327 220 5288
+10163,Fernando,Fernández Herrera,M,03-15-2001,Marketing,Campus Norte,2024.0,Activo,fernando.10163@uni.edu,+57 312 562 3828
+10164,Juan,Navarro Ramírez,M,19-Oct-1999,Administración de Empresas,Campus Sur,2021.0,Graduado,juan.10164@alumnos.uni.edu,+57 319 971 3580
+10165,Sara,Castro Gómez,F,"May 13, 1999",Psicología,Campus Norte,2020.0,Activo,sara.10165@uni.edu,+57 321 667 7044
+10166,Emilio,Pérez Herrera,M,2000-07-21,Administración de Empresas,Campus Central,2019.0,Activo,emilio.10166@alumnos.uni.edu,+57 326 520 7708
+10167,Camila,Ramírez Silva,F,31/10/1998,Marketing,Campus Sur,2022.0,Graduado,camila.10167@alumnos.uni.edu,+57 314 999 3981
+10168,Isabella,Castro Martínez,F,09-23-1998,Contaduría,Campus Norte,2019.0,Activo,isabella.10168@uni.edu,+57 315 430 4694
+10169,José,Torres López,M,23-Oct-2000,Contaduría,Campus Central,2020.0,Activo,jose.10169@alumnos.uni.edu,+57 329 646 2530
+10170,Julia,Mendoza Pérez,F,"December 03, 1999",Biología,Campus Sur,2024.0,Graduado,julia.10170@alumnos.uni.edu,+57 328 142 1464
+10171,María,Silva Mendoza,F,2000-12-20,Economía,Campus Sur,2024.0,Activo,maria.10171@uni.edu,+57 325 742 9938
+10172,Daniel,Vargas Gómez,M,10/01/2007,Ingeniería Industrial,Campus Central,2025.0,Activo,daniel.10172@uni.edu,+57 311 261 8202
+10173,Pablo,Ortiz Fernández,M,10-25-2001,Psicología,Campus Central,2023.0,Suspendido,pablo.10173@alumnos.uni.edu,+57 321 508 3142
+10174,José,Ruiz Sánchez,M,31-Jul-2001,Marketing,Campus Norte,2020.0,Activo,jose.10174@alumnos.uni.edu,+57 317 244 2586
+10175,Lucía,Rivera Herrera,F,"September 09, 2002",Psicología,Campus Central,2020.0,Graduado,lucia.10175@alumnos.uni.edu,+57 316 881 3610
+10176,José,Ortiz Vargas,M,2002-07-16,Marketing,Campus Norte,2021.0,Activo,jose.10176@alumnos.uni.edu,+57 326 568 4944
+10177,Julia,Flores Martínez,F,27/07/1998,Marketing,Campus Sur,2021.0,Suspendido,julia.10177@alumnos.uni.edu,+57 319 649 1133
+10178,Isabella,Pérez Díaz,F,09-18-2000,Ingeniería Industrial,Campus Central,2021.0,Activo,isabella.10178@alumnos.uni.edu,+57 311 683 4189
+10179,Emilio,Torres López,M,02-May-2002,Marketing,Campus Sur,2023.0,Activo,emilio.10179@uni.edu,+57 314 199 7453
+10180,Miguel,Ruiz Flores,M,"June 20, 2002",Economía,Campus Sur,2020.0,Graduado,miguel.10180@alumnos.uni.edu,+57 326 141 1742
+10181,Camila,Medina Ramírez,F,2003-07-21,Contaduría,Campus Central,2022.0,Activo,camila.10181@uni.edu,+57 320 727 6218
+10182,Andrea,Herrera Rojas,F,22/08/2001,Biología,Campus Central,2021.0,Graduado,andrea.10182@alumnos.uni.edu,+57 328 406 8780
+10183,Sara,Ramírez Navarro,F,03-25-1999,Biología,Campus Central,2022.0,Suspendido,sara.10183@uni.edu,+57 329 585 5350
+10184,María,Mendoza Vargas,F,30-Nov-1999,Biología,Campus Central,2023.0,Activo,maria.10184@uni.edu,+57 311 686 2800
+10185,Ana,Ortiz Ramírez,F,"September 12, 2002",Ingeniería Industrial,Campus Sur,2020.0,Activo,ana.10185@alumnos.uni.edu,+57 326 893 8726
+10186,Camila,Castro Fernández,F,2004-04-16,Marketing,Campus Sur,2021.0,Activo,camila.10186@alumnos.uni.edu,+57 315 570 9734
+10187,Emilio,Flores Navarro,M,29/08/2006,Derecho,Campus Sur,2025.0,Activo,emilio.10187@uni.edu,+57 317 385 5890
+10188,Lucía,Torres Medina,F,04-29-2000,Marketing,Campus Central,2024.0,Activo,lucia.10188@alumnos.uni.edu,+57 327 914 5480
+10189,Pedro,Mendoza Navarro,M,03-Feb-2004,Ingeniería Industrial,Campus Central,2022.0,Activo,pedro.10189@alumnos.uni.edu,+57 311 394 2294
+10190,Fernando,Silva Díaz,M,"June 15, 2004",Economía,Campus Norte,2022.0,Graduado,fernando.10190@alumnos.uni.edu,+57 327 812 5450
+10191,Sofía,Herrera Rojas,F,2001-07-16,Economía,Campus Norte,2020.0,Suspendido,sofia.10191@uni.edu,+57 317 153 2641
+10192,Miguel,Medina Vargas,M,16/02/1999,Psicología,Campus Norte,2024.0,Graduado,miguel.10192@uni.edu,+57 323 768 8793
+10193,Mateo,Torres Ramírez,M,03-15-2001,Ingeniería de Sistemas,Campus Norte,2024.0,Suspendido,mateo.10193@uni.edu,+57 327 856 1611
+10194,Isabella,Rodríguez Martínez,F,19-Oct-2000,Marketing,Campus Norte,2022.0,Suspendido,isabella.10194@alumnos.uni.edu,+57 311 109 5888
+10195,Elena,Torres Ortiz,F,"March 11, 2005",Contaduría,Campus Central,2023.0,Activo,elena.10195@alumnos.uni.edu,+57 318 297 2845
+10196,Andrés,Rojas Ortiz,M,2002-07-21,Psicología,Campus Norte,2021.0,Suspendido,andres.10196@alumnos.uni.edu,+57 319 681 4164
+10197,Rocío,Silva Rivera,F,22/08/2002,Contaduría,Campus Central,2022.0,Activo,rocio.10197@alumnos.uni.edu,+57 313 289 3303
+10198,Miguel,Gómez García,M,12-04-2000,Economía,Campus Central,2022.0,Activo,miguel.10198@alumnos.uni.edu,+57 319 696 1187
+10199,David,Medina Gómez,M,12-Sep-1998,Administración de Empresas,Campus Central,2024.0,Activo,david.10199@uni.edu,+57 322 802 9233
+10200,Pedro,Silva Torres,M,"February 14, 2002",Economía,Campus Norte,2023.0,Activo,pedro.10200@alumnos.uni.edu,+57 314 565 7121
+10201,Emilio,Vargas Ruiz,M,2006-12-29,Economía,Campus Norte,2024.0,Suspendido,emilio.10201@uni.edu,+57 326 557 9653
+10202,Juan,Mendoza Sánchez,M,10/09/1998,Contaduría,Campus Sur,2025.0,Activo,juan.10202@uni.edu,+57 315 435 9525
+10203,Pedro,Navarro Fernández,M,01-15-2006,Marketing,Campus Norte,2023.0,Graduado,pedro.10203@alumnos.uni.edu,+57 311 564 3161
+10204,Fernando,Mendoza Martínez,M,07-Apr-2004,Derecho,Campus Sur,2022.0,Activo,fernando.10204@alumnos.uni.edu,+57 318 936 1049
+10205,Julia,López Martínez,F,"October 02, 2002",Administración de Empresas,Campus Sur,2021.0,Activo,julia.10205@uni.edu,+57 325 132 5703
+10206,Andrés,Pérez Silva,M,2005-07-16,Ingeniería Industrial,Campus Central,2024.0,Activo,andres.10206@alumnos.uni.edu,+57 322 484 2314
+10207,Sara,Sánchez Rodríguez,F,10/01/2004,Contaduría,Campus Norte,2022.0,Suspendido,sara.10207@uni.edu,+57 310 874 1372
+10208,Fernando,Navarro Rojas,M,02-09-2004,Contaduría,Campus Central,2022.0,Activo,fernando.10208@uni.edu,+57 324 454 3541
+10209,Mateo,Rojas Sánchez,M,12-May-1998,Ingeniería Industrial,Campus Sur,2025.0,Activo,mateo.10209@uni.edu,+57 316 168 2653
+10210,Natalia,Herrera Navarro,F,"November 20, 2005",Ingeniería de Sistemas,Campus Norte,2025.0,Suspendido,natalia.10210@uni.edu,+57 322 549 4839
+10211,María,Pérez Castro,F,2001-03-30,Biología,Campus Central,2020.0,Graduado,maria.10211@alumnos.uni.edu,+57 317 409 3347
+10212,Isabella,Torres Díaz,F,07/09/1998,Biología,Campus Sur,2023.0,Activo,isabella.10212@alumnos.uni.edu,+57 327 607 1768
+10213,Tomás,Castro Ramírez,M,10-23-2005,Ingeniería Industrial,Campus Norte,2022.0,Activo,tomas.10213@alumnos.uni.edu,+57 315 872 9813
+10214,Javier,Gómez Torres,M,14-Aug-2007,Psicología,Campus Central,2024.0,Activo,javier.10214@alumnos.uni.edu,+57 323 670 9683
+10215,Andrea,Gómez Díaz,F,"April 12, 2000",Administración de Empresas,Campus Central,2021.0,Activo,andrea.10215@uni.edu,+57 327 841 4120
+10216,Paula,Rivera Navarro,F,2004-10-13,Ingeniería de Sistemas,Campus Norte,2023.0,Activo,paula.10216@uni.edu,+57 325 313 6455
+10217,Luis,Fernández Fernández,M,12/08/2004,Administración de Empresas,Campus Sur,2024.0,Activo,luis.10217@uni.edu,+57 329 820 4350
+10218,Javier,Ruiz Ramírez,M,09-13-2000,Ingeniería Industrial,Campus Central,2021.0,Graduado,javier.10218@alumnos.uni.edu,+57 319 367 6892
+10219,Fernando,Sánchez Rojas,M,08-Apr-2003,Arquitectura,Campus Norte,2025.0,Activo,fernando.10219@alumnos.uni.edu,+57 323 146 4625
+10220,Ana,Díaz Ruiz,F,"June 15, 2005",Biología,Campus Sur,2023.0,Activo,ana.10220@alumnos.uni.edu,+57 314 300 6404
+10221,Andrea,Mendoza Gómez,F,2003-08-08,Arquitectura,Campus Central,2023.0,Activo,andrea.10221@alumnos.uni.edu,+57 324 272 6770
+10222,Camila,Rojas Ruiz,F,24/06/2003,Contaduría,Campus Sur,2020.0,Activo,camila.10222@uni.edu,+57 312 937 1794
+10223,Isabella,Pérez Silva,F,08-05-2000,Psicología,Campus Norte,2019.0,Activo,isabella.10223@alumnos.uni.edu,+57 321 161 8916
+10224,Luis,García Ruiz,M,09-Mar-2004,Ingeniería de Sistemas,Campus Norte,2022.0,Graduado,luis.10224@alumnos.uni.edu,+57 327 393 1280
+10225,Andrés,Sánchez Sánchez,M,"November 18, 2003",Economía,Campus Norte,2020.0,Graduado,andres.10225@alumnos.uni.edu,+57 321 373 7502
+10226,Sara,Rivera Ortiz,F,2001-07-21,Economía,Campus Central,2020.0,Suspendido,sara.10226@uni.edu,+57 311 195 7640
+10227,Tomás,Ruiz Vargas,M,18/08/1998,Ingeniería de Sistemas,Campus Sur,2024.0,Activo,tomas.10227@uni.edu,+57 325 965 8109
+10228,Nicolás,Sánchez Castro,M,09-23-1998,Economía,Campus Norte,2019.0,Suspendido,nicolas.10228@alumnos.uni.edu,+57 318 147 2218
+10229,Emilio,Mendoza Navarro,M,15-May-1998,Arquitectura,Campus Norte,2020.0,Activo,emilio.10229@uni.edu,+57 322 178 5903
+10230,Julia,Gómez Mendoza,F,"May 12, 2007",Ingeniería Industrial,Campus Sur,2025.0,Graduado,julia.10230@alumnos.uni.edu,+57 322 873 3292
+10231,Gabriela,Rojas Flores,F,1998-08-08,Ingeniería Industrial,Campus Norte,2019.0,Activo,gabriela.10231@alumnos.uni.edu,+57 329 887 7499
+10232,Luis,Silva Díaz,M,12/08/2002,Marketing,Campus Norte,2022.0,Activo,luis.10232@alumnos.uni.edu,+57 323 290 7227
+10233,Rocío,Torres Gómez,F,09-13-1998,Administración de Empresas,Campus Central,2019.0,Activo,rocio.10233@alumnos.uni.edu,+57 314 857 7383
+10234,David,Sánchez López,M,22-Jan-1998,Marketing,Campus Central,2021.0,Activo,david.10234@uni.edu,+57 314 189 4070
+10235,Fernando,Ruiz Ruiz,M,"September 30, 2003",Administración de Empresas,Campus Norte,2022.0,Activo,fernando.10235@alumnos.uni.edu,+57 327 195 6315
+10236,Luis,Torres Morales,M,2002-05-08,Administración de Empresas,Campus Sur,2025.0,Graduado,luis.10236@uni.edu,+57 328 633 3778
+10237,Andrés,Pérez Díaz,M,18/05/2001,Marketing,Campus Norte,2021.0,Activo,andres.10237@uni.edu,+57 323 382 7899
+10238,Pablo,López Flores,M,10-27-2000,Marketing,Campus Sur,2020.0,Graduado,pablo.10238@uni.edu,+57 324 209 3219
+10239,Luis,Rivera Ramírez,M,19-Oct-2001,Ingeniería Industrial,Campus Central,2023.0,Activo,luis.10239@alumnos.uni.edu,+57 323 935 3230
+10240,Miguel,Herrera Medina,M,"April 02, 2000",Arquitectura,Campus Norte,2022.0,Activo,miguel.10240@alumnos.uni.edu,+57 319 852 9044
+10241,Elena,Rivera Díaz,F,2007-02-27,Ingeniería Industrial,Campus Central,2025.0,Activo,elena.10241@uni.edu,+57 328 658 3947
+10242,Natalia,Medina Fernández,F,01/12/2002,Derecho,Campus Sur,2025.0,Activo,natalia.10242@alumnos.uni.edu,+57 325 242 5961
+10243,Paula,Navarro Pérez,F,09-23-2001,Ingeniería Industrial,Campus Norte,2022.0,Activo,paula.10243@alumnos.uni.edu,+57 328 510 9755
+10244,Emilio,Martínez Flores,M,13-Nov-2005,Contaduría,Campus Sur,2025.0,Suspendido,emilio.10244@uni.edu,+57 313 887 5067
+10245,Andrés,Silva Herrera,M,"July 01, 1998",Ingeniería Industrial,Campus Central,2023.0,Activo,andres.10245@uni.edu,+57 310 200 5239
+10246,Gabriela,Rojas Castro,F,2004-04-04,Biología,Campus Norte,2023.0,Activo,gabriela.10246@alumnos.uni.edu,+57 322 574 9199
+10247,Sara,García Vargas,F,05/03/1999,Ingeniería Industrial,Campus Norte,2021.0,Activo,sara.10247@uni.edu,+57 321 419 6620
+10248,Mateo,Castro Vargas,M,11-27-2001,Administración de Empresas,Campus Central,2022.0,Suspendido,mateo.10248@alumnos.uni.edu,+57 320 168 5919
+10249,Sofía,García Ramírez,F,14-Oct-1997,Psicología,Campus Sur,2019.0,Activo,sofia.10249@uni.edu,+57 327 263 6422
+10250,Fernando,Gómez Rivera,M,"June 15, 2002",Psicología,Campus Sur,2020.0,Suspendido,fernando.10250@alumnos.uni.edu,+57 322 129 4232
+10001,Ana,Rojas Díaz,F,2000-09-30,Psicología,Campus Sur,2020.0,Activo,ana.10001@uni.edu,+57 328 532 1520
+10002,Laura,Fernández Gómez,F,01/09/2003,Ingeniería de Sistemas,Campus Sur,2023.0,Activo,laura.10002@alumnos.uni.edu,+57 317 559 5557
+10003,Valentina,Medina Morales,F,10-25-2001,Psicología,Campus Norte,2021.0,Activo,valentina.10003@uni.edu,+57 312 489 2584
+10004,David,Herrera Díaz,M,24-Oct-1997,Marketing,Campus Sur,2019.0,Activo,david.10004@alumnos.uni.edu,+57 312 665 5803
+10005,Nicolás,Fernández Medina,M,"October 12, 1998",Economía,Campus Central,2019.0,Activo,nicolas.10005@uni.edu,+57 313 489 5554
+10006,David,Rodríguez Flores,M,2001-12-26,Derecho,Campus Sur,2020.0,Suspendido,david.10006@uni.edu,+57 329 750 3803
+10007,VALENTINA,  ORTIZ RIVERA  ,F,10/01/2001, contaduría ,CAMPUS NORTE,2024.0,suspendido,VALENTINA.10007@ALUMNOS.UNI.EDU,3113341525
+10008,TOMÁS,  DÍAZ LÓPEZ  ,M,14/05/2000, arquitectura ,CAMPUS NORTE,2023.0,suspendido,TOMAS.10008@ALUMNOS.UNI.EDU,3227588517
+10009,PAULA,  PÉREZ GÓMEZ  ,F,10/05/2006, contaduría ,CAMPUS CENTRAL,2023.0,suspendido,PAULA.10009@ALUMNOS.UNI.EDU,3285086930
+10010,CAMILA,  CASTRO VARGAS  ,F,08/01/1999, ingeniería de sistemas ,CAMPUS NORTE,2025.0,activo,CAMILA.10010@UNI.EDU,3237102040
+10011,TOMÁS,  HERRERA ORTIZ  ,M,08/12/2003, contaduría ,CAMPUS NORTE,2021.0,suspendido,TOMAS.10011@UNI.EDU,3278685371
+10012,PEDRO,  TORRES MORALES  ,M,10/10/1999, ingeniería de sistemas ,CAMPUS SUR,2022.0,suspendido,PEDRO.10012@ALUMNOS.UNI.EDU,3268803927
+10013,LUCÍA,  SILVA CASTRO  ,F,18/09/1999, psicología ,CAMPUS CENTRAL,2020.0,activo,LUCIA.10013@UNI.EDU,3294319005
+10014,SOFÍA,  FLORES TORRES  ,F,07/09/2000, economía ,CAMPUS SUR,2019.0,activo,SOFIA.10014@UNI.EDU,3259352133
