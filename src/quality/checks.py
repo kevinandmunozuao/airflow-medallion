@@ -9,7 +9,9 @@ class CalidadError(Exception):
     """Se lanza cuando una regla critica de calidad no se cumple."""
 
 
-def evaluar_gold(gold: pd.DataFrame, reglas: dict) -> dict:
+def evaluar_gold(
+    gold: pd.DataFrame, reglas: dict, ids_bronze: int | None = None, filas_anteriores: int | None = None
+) -> dict:
     """Devuelve el detalle de cada regla; marca como criticas las que detienen la carga."""
     resultados = []
 
@@ -19,6 +21,27 @@ def evaluar_gold(gold: pd.DataFrame, reglas: dict) -> dict:
         )
 
     regla("gold con filas", len(gold) >= reglas["filas_minimas_gold"], f"{len(gold)} filas")
+    if ids_bronze:
+        perdida = 1 - len(gold) / ids_bronze
+        regla(
+            "sin perdida de estudiantes respecto a Bronze",
+            perdida <= reglas["perdida_filas_max"],
+            f"{len(gold)} de {ids_bronze} estudiantes ({perdida:.1%} de perdida, limite {reglas['perdida_filas_max']:.0%})",
+        )
+    if filas_anteriores:
+        caida = 1 - len(gold) / filas_anteriores
+        regla(
+            "sin caida brusca frente a la carga anterior",
+            caida <= reglas["caida_vs_carga_anterior_max"],
+            f"{len(gold)} estudiantes contra {filas_anteriores} en la carga anterior "
+            f"(limite de caida {reglas['caida_vs_carga_anterior_max']:.0%})",
+        )
+    for columna, etiqueta, limite in (
+        ("historical_gpa", "promedio con datos suficientes", reglas["promedio_nulos_max"]),
+        ("credits_completed", "creditos con datos suficientes", reglas["creditos_nulos_max"]),
+    ):
+        nulos = gold[columna].isna().mean() if len(gold) else 1.0
+        regla(etiqueta, nulos <= limite, f"{nulos:.1%} de nulos (limite {limite:.0%})")
     regla("student_id unico", gold["student_id"].is_unique, f"{gold['student_id'].duplicated().sum()} repetidos")
     regla("student_id sin nulos", gold["student_id"].notna().all(), f"{gold['student_id'].isna().sum()} nulos")
     prom = gold["historical_gpa"].dropna()

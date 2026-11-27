@@ -34,4 +34,8 @@ reglas:
   cobertura_historico_minima: 0.90
   filas_minimas_gold: 1
   nulos_categorias_max: 0.05
+  promedio_nulos_max: 0.25
+  creditos_nulos_max: 0.25
+  perdida_filas_max: 0.05
+  caida_vs_carga_anterior_max: 0.30
   anio_ingreso_reciente: 2024

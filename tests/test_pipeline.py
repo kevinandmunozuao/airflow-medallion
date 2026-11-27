@@ -160,3 +160,36 @@ def test_warehouse_abierto_por_otro_programa_da_un_mensaje_claro(proyecto, monke
     with pytest.raises(PermissionError, match="otro programa"):
         cargar_datos(gold, db)
     assert db.read_bytes() == antes
+
+
+def test_historial_ilegible_no_llega_al_warehouse(proyecto):
+    ruta = proyecto / "data" / "bronze" / "students_historical_gp.csv"
+    df = pd.read_csv(ruta, dtype=str)
+    df.loc[df.index[: int(len(df) * 0.7)], "historical_gpa"] = "N/D"
+    df.to_csv(ruta, index=False)
+    with pytest.raises(CalidadError, match="promedio con datos suficientes"):
+        pipeline.ejecutar_todo(proyecto)
+    assert not cargar_config(proyecto)["rutas"]["warehouse"].exists()
+
+
+def test_un_bronze_truncado_se_detecta_frente_a_la_carga_anterior(proyecto):
+    pipeline.ejecutar_todo(proyecto)  # primera carga completa
+    for archivo in ("students_basic.csv", "students_historical_gp.csv"):
+        ruta = proyecto / "data" / "bronze" / archivo
+        pd.read_csv(ruta, dtype=str).head(20).to_csv(ruta, index=False)
+    with pytest.raises(CalidadError, match="sin caida brusca frente a la carga anterior"):
+        pipeline.ejecutar_todo(proyecto)
+    db = cargar_config(proyecto)["rutas"]["warehouse"]
+    with closing(sqlite3.connect(db)) as con:
+        assert con.execute("SELECT COUNT(*) FROM dw_estudiantes").fetchone()[0] == 250
+
+
+def test_la_carga_guarda_el_historial_de_las_reglas_de_calidad(proyecto):
+    pipeline.ejecutar_todo(proyecto)
+    pipeline.ejecutar_todo(proyecto)
+    db = cargar_config(proyecto)["rutas"]["warehouse"]
+    with closing(sqlite3.connect(db)) as con:
+        filas = con.execute("SELECT COUNT(*) FROM dw_calidad").fetchone()[0]
+        reglas = con.execute("SELECT COUNT(DISTINCT regla) FROM dw_calidad").fetchone()[0]
+    # la primera corrida tiene 13 reglas (aún no hay carga anterior con la cual comparar) y la segunda 14
+    assert reglas == 14 and filas == 13 + 14

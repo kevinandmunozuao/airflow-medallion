@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
@@ -62,10 +64,26 @@ def integrar_a_gold(base_dir=None) -> dict:
     return {"filas_gold": len(df), "columnas_gold": df.shape[1]}
 
 
+def _filas_de_la_carga_anterior(ruta_db: Path) -> int | None:
+    """Estudiantes que dejó la última carga en el warehouse, si ya hubo una."""
+    if not ruta_db.exists():
+        return None
+    with closing(sqlite3.connect(ruta_db)) as con:
+        fila = con.execute(
+            "SELECT filas FROM dw_cargas WHERE tabla = 'dw_estudiantes' ORDER BY cargado_en DESC LIMIT 1"
+        ).fetchone()
+    return int(fila[0]) if fila else None
+
+
 def verificar_calidad(base_dir=None) -> dict:
     cfg = cargar_config(base_dir)
     gold = pd.read_csv(cfg["rutas"]["gold"] / cfg["archivos"]["gold_estudiantes"], dtype={"student_id": str})
-    informe = evaluar_gold(gold, cfg["reglas"])
+    ids_bronze = int(
+        extraer_datos(cfg["rutas"]["bronze"] / cfg["archivos"]["bronze_basico"])["student_id"].dropna().nunique()
+    )
+    informe = evaluar_gold(
+        gold, cfg["reglas"], ids_bronze, _filas_de_la_carga_anterior(cfg["rutas"]["warehouse"])
+    )
     reportes = cfg["rutas"]["reportes"]
     reportes.mkdir(parents=True, exist_ok=True)
     (reportes / "calidad_gold.json").write_text(
@@ -81,7 +99,8 @@ def cargar_datawarehouse(base_dir=None) -> dict:
     df = pd.read_csv(gold / cfg["archivos"]["gold_estudiantes"], dtype={"student_id": str})
     prog = pd.read_csv(gold / cfg["archivos"]["gold_programa"])
     camp = pd.read_csv(gold / cfg["archivos"]["gold_campus_estado"])
-    return cargar_datos(df, cfg["rutas"]["warehouse"], prog, camp)
+    calidad = json.loads((cfg["rutas"]["reportes"] / "calidad_gold.json").read_text(encoding="utf-8"))
+    return cargar_datos(df, cfg["rutas"]["warehouse"], prog, camp, calidad)
 
 
 PASOS = [validar_bronze, transformar_a_silver, integrar_a_gold, verificar_calidad, cargar_datawarehouse]

@@ -12,7 +12,7 @@ from scipy import stats
 
 from src.config import cargar_config
 from src.extract.extract_excel import extraer_datos
-from src.transform.clean_excel import limpiar_historico
+from src.transform.clean_excel import extraer_numero, limpiar_historico
 
 
 def _redondear(x, n=3):
@@ -42,6 +42,7 @@ def efecto_valor_centinela(gold: pd.DataFrame, cfg: dict) -> dict:
             "con_999": con.groupby("program")["credits_completed"].mean(),
             "sin_999": sin.groupby("program")["credits_completed"].mean(),
             "estudiantes": sin.groupby("program").size(),
+            "con_creditos": sin.groupby("program")["credits_completed"].count(),
         }
     ).round(1)
     return {
@@ -60,9 +61,11 @@ def pruebas_de_asociacion(gold: pd.DataFrame) -> dict:
             for _, g in con_promedio.dropna(subset=[col]).groupby(col)
             if len(g) >= 3
         ]
+        kw = stats.kruskal(*grupos)
         resultado[f"promedio_por_{col}_kruskal"] = {
             "grupos": len(grupos),
-            "p": _redondear(stats.kruskal(*grupos).pvalue),
+            "h": _redondear(kw.statistic, 2),
+            "p": _redondear(kw.pvalue),
         }
     for col in ["credits_completed", "edad"]:
         par = con_promedio.dropna(subset=[col])
@@ -89,7 +92,14 @@ def coherencia_graduados(gold: pd.DataFrame, minimo_creditos: int, anio_reciente
     graduados = gold[gold["student_status"] == "Graduado"]
     con_creditos = graduados.dropna(subset=["credits_completed"])
     activos = gold[gold["student_status"] == "Activo"].dropna(subset=["credits_completed"])
+    sensibilidad = {
+        str(u): _redondear((con_creditos["credits_completed"] >= u).mean(), 3) for u in (60, 80, 100, 120, 140)
+    }
+    mw = stats.mannwhitneyu(con_creditos["credits_completed"], activos["credits_completed"])
     return {
+        "sensibilidad_del_umbral": sensibilidad,
+        "activos_con_creditos_suficientes": _redondear((activos["credits_completed"] >= minimo_creditos).mean(), 3),
+        "graduados_contra_activos_mann_whitney_p": _redondear(mw.pvalue),
         "graduados": int(len(graduados)),
         "graduados_con_creditos": int(len(con_creditos)),
         "con_creditos_suficientes": int((con_creditos["credits_completed"] >= minimo_creditos).sum()),
@@ -123,6 +133,23 @@ def perfil_poblacion(gold: pd.DataFrame, cfg: dict) -> dict:
     }
 
 
+def duplicados_historial(cfg: dict) -> dict:
+    """Los identificadores repetidos del historial: cuántos traen valores distintos."""
+    crudo = extraer_datos(cfg["rutas"]["bronze"] / cfg["archivos"]["bronze_historico"])
+    repetidos = crudo[crudo["student_id"].duplicated(keep=False)].copy()
+    for col in ("historical_gpa", "credits_completed"):
+        repetidos[col] = repetidos[col].map(extraer_numero)
+    distintos = sum(
+        1
+        for _, g in repetidos.groupby("student_id")
+        if g["historical_gpa"].nunique(dropna=False) > 1 or g["credits_completed"].nunique(dropna=False) > 1
+    )
+    return {
+        "identificadores_repetidos": int(repetidos["student_id"].nunique()),
+        "con_promedio_o_creditos_distintos": int(distintos),
+    }
+
+
 def analizar(base_dir=None) -> dict:
     cfg = cargar_config(base_dir)
     gold = pd.read_csv(
@@ -132,6 +159,7 @@ def analizar(base_dir=None) -> dict:
         "poblacion": perfil_poblacion(gold, cfg),
         "efecto_valor_centinela": efecto_valor_centinela(gold, cfg),
         "asociaciones": pruebas_de_asociacion(gold),
+        "duplicados_historial": duplicados_historial(cfg),
         "graduados": coherencia_graduados(
             gold, cfg["reglas"]["creditos_graduacion_min"], cfg["reglas"]["anio_ingreso_reciente"]
         ),

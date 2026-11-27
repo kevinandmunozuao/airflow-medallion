@@ -11,14 +11,15 @@ from pathlib import Path
 import pandas as pd
 
 
-def _historial_de_cargas(ruta_db: Path) -> pd.DataFrame | None:
+def _historial(ruta_db: Path, tabla: str) -> pd.DataFrame | None:
+    """Filas de una tabla de historial de la carga anterior, si existe."""
     if not ruta_db.exists():
         return None
     with closing(sqlite3.connect(ruta_db)) as con:
         existe = con.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='dw_cargas'"
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tabla,)
         ).fetchone()
-        return pd.read_sql("SELECT * FROM dw_cargas", con) if existe else None
+        return pd.read_sql(f"SELECT * FROM {tabla}", con) if existe else None
 
 
 def _reemplazar(temporal: Path, destino: Path, intentos: int = 5, espera: float = 1.0) -> None:
@@ -41,11 +42,12 @@ def cargar_datos(
     ruta_db: str | Path,
     resumen_programa: pd.DataFrame | None = None,
     resumen_campus: pd.DataFrame | None = None,
+    calidad: dict | None = None,
 ) -> dict:
     """Escribe el warehouse completo en un archivo temporal y lo reemplaza de una sola vez.
 
     Si la escritura falla, el warehouse anterior queda intacto. Las tablas de datos se
-    reemplazan en cada carga y dw_cargas conserva el historial de todas las cargas.
+    reemplazan en cada carga; dw_cargas y dw_calidad conservan el historial de todas las cargas.
     """
     ruta_db = Path(ruta_db)
     ruta_db.parent.mkdir(parents=True, exist_ok=True)
@@ -54,7 +56,8 @@ def cargar_datos(
         tablas["dw_resumen_programa"] = resumen_programa
     if resumen_campus is not None:
         tablas["dw_resumen_campus_estado"] = resumen_campus
-    previo = _historial_de_cargas(ruta_db)
+    previo = _historial(ruta_db, "dw_cargas")
+    previo_calidad = _historial(ruta_db, "dw_calidad")
     temporal = ruta_db.with_suffix(".db.tmp")
     temporal.unlink(missing_ok=True)
     filas = {}
@@ -74,6 +77,19 @@ def cargar_datos(
             con.executemany(
                 "INSERT INTO dw_cargas VALUES (?, ?, ?)", [(ahora, t, n) for t, n in filas.items()]
             )
+            con.execute(
+                "CREATE TABLE dw_calidad (cargado_en TEXT, regla TEXT, cumple INTEGER, critica INTEGER, detalle TEXT)"
+            )
+            if previo_calidad is not None and len(previo_calidad):
+                previo_calidad.to_sql("dw_calidad", con, if_exists="append", index=False)
+            if calidad:
+                con.executemany(
+                    "INSERT INTO dw_calidad VALUES (?, ?, ?, ?, ?)",
+                    [
+                        (ahora, r["regla"], int(r["cumple"]), int(r["critica"]), r["detalle"])
+                        for r in calidad["reglas"]
+                    ],
+                )
             con.commit()
         _reemplazar(temporal, ruta_db)
     except Exception:

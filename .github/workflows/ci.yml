@@ -16,7 +16,7 @@ jobs:
           cache: pip
       - name: Instalar dependencias
         run: pip install -r requirements.txt
-      - name: Ejecutar el pipeline y el analisis
+      - name: Ejecutar el pipeline y el análisis
         run: python main.py
       - name: Ejecutar las pruebas
         run: python -m pytest tests -q
@@ -30,6 +30,6 @@ jobs:
           python-version: "3.12"
       - name: Instalar Airflow con las restricciones oficiales
         run: |
-          pip install "apache-airflow==3.3.2" pandas pyyaml pytest             --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.3.2/constraints-3.12.txt"
+          pip install "apache-airflow==3.3.2" pandas pyyaml pytest --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.3.2/constraints-3.12.txt"
       - name: Comprobar que el DAG se importa y conserva su orden
         run: python -m pytest tests/test_dag.py -q

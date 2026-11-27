@@ -16,11 +16,12 @@ with DAG(
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,
-    default_args={"owner": "grupo", "retries": 1, "retry_delay": timedelta(seconds=30)},
+    max_active_runs=1,
+    default_args={"owner": "grupo", "retries": 0},
     tags=["etl", "medallion", "students"],
 ) as dag:
 
-    @task
+    @task(retries=1, retry_delay=timedelta(seconds=30))
     def validar_bronze():
         from src.pipeline import validar_bronze as paso
 
@@ -54,7 +55,7 @@ with DAG(
             print(f"[{estado}] {regla['regla']}: {regla['detalle']}")
         return informe["aprobado"]
 
-    @task
+    @task(retries=1, retry_delay=timedelta(seconds=30))
     def cargar_datawarehouse():
         from src.pipeline import cargar_datawarehouse as paso
 
